@@ -43,8 +43,8 @@ It runs `codex exec --json -o <brief>_last.md ... -` with the brief on stdin.
 - On some systems (notably Windows, depending on how Codex's sandbox is set up) the `read-only` and
   `workspace-write` sandboxes block shell commands entirely, or run them as a different account so
   Git reports "dubious ownership" and browsers fail to start. If a read task comes back saying its
-  commands were blocked, run it with `--mode full` and state "read-only" in the brief; your review
-  of `git status` is the guard.
+  commands were blocked, run it with `--mode full` and state "read-only" in the brief, preferably on a
+  snapshot or a throwaway worktree; your review of `git status` is the guard.
 - Writing outside the work directory under `write` needs `--add-dir`.
 
 ## Sessions

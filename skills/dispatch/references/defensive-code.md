@@ -17,7 +17,8 @@ suggestion. Only three classes are allowed:
 - **K (keep)**: justified, already narrow, already recorded.
 
 **N and K must cite where the design says so** (a document section or the user's own words). Without
-a citation it is R; nobody guesses the original author's intent. The exception is a check that the
+a citation it leans to R; nobody guesses the original author's intent, and the user makes the final
+call on each item. The exception is a check that the
 project's stack notes list as "there for correctness" (see section 4): that is K, with the category
 named, even without a document.
 

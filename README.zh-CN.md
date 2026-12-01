@@ -15,15 +15,15 @@
   <a href="#快速上手">快速上手</a> ·
   <a href="#怎么运转">怎么运转</a> ·
   <a href="#执行方">执行方</a> ·
-  <a href="#真实案例">真实案例</a> ·
-  <a href="#仓库结构">仓库结构</a> ·
+  <a href="#真实案例">真实&#8288;案例</a> ·
+  <a href="#仓库结构">仓库&#8288;结构</a> ·
   <a href="README.md">English</a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
-    <img src="docs/images/flow-light.svg" width="900" alt="作战室怎么运转：你只在开头和结尾和领头说话；领头开各块 Leader；Leader 给执行方写任务书并亲自复跑结果；验收员检查每一块；看门狗在没人干活时叫醒领头。">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-zh-dark.svg">
+    <img src="docs/images/flow-zh-light.svg" width="900" alt="作战室怎么运转：你只在开头和结尾和领头说话；领头开各块 Leader；Leader 给执行方写任务书并亲自复跑结果；验收员检查每一块；看门狗在没人干活时叫醒领头。">
   </picture>
 </p>
 
@@ -35,7 +35,7 @@
   AI 之间谈不拢、不可逆、要花钱、对外、要推翻你定过的方向。
 - **中间有人把关。** 独立的验收员只挑真问题，有轮数上限；看门狗在没人干活时叫醒领头；
   另有一条测试线只按你的使用路径写端到端测试，不看实现。
-- **“做完了”不算证据。** 执行方的汇报只是说法。Leader 亲自复跑测试、看 diff、看截图，才算数。
+- **“做完了”不算证据。** 执行方的汇报只是说法。各块的 Leader（负责人）亲自复跑测试、看 diff、看截图，才算数。
 
 它不是框架。没有服务要部署，也没有编排代码要跑：技能是你现有的编码 AI 照着做的流程，
 再加几个启动执行方 CLI 的小脚本。
@@ -78,17 +78,18 @@ cp -r ~/agent-war-room/skills/war-room ~/agent-war-room/skills/dispatch ~/.agent
 ## 快速上手
 
 1. **装好两个技能**，见上文。
-2. **冒烟测一个执行方**，在一个随手建的目录里跑。这个任务只读：
+2. **冒烟测一个执行方**，在一个随手建的目录里跑。这个任务只读（在 bash 或 Git Bash 里跑；
+   系统里叫 `python` 就把 `python3` 换掉；装给 Codex 的话路径是 `~/.agents/skills/...`）：
 
    ```bash
    mkdir -p /tmp/awr-smoke && echo hello > /tmp/awr-smoke/a.txt
-   python ~/.claude/skills/dispatch/scripts/run_claude.py \
+   python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
        --task ~/agent-war-room/examples/smoke/list-files_brief.md \
        --mode read --workdir /tmp/awr-smoke
    ```
 
    应该看到 `claude exit=0 ...`，文件列表在 `examples/smoke/list-files_brief_last.md`。
-   换成 `run_codex.py` 或 `run_gemini.py` 就是测另外两个执行方。
+   换成 `run_codex.py` 或 `run_gemini.py` 就是测另外两个执行方。加 `--dry-run` 只打印命令、不调用任何 AI。
 3. **用自己的话交给 AI 一件大事**：
 
    > *“用作战室做这个：我们的待办应用加共享清单。两个人编辑同一张清单，一边改了另一边几秒内就看到，离线输入的东西不丢。”*
@@ -128,12 +129,13 @@ cp -r ~/agent-war-room/skills/war-room ~/agent-war-room/skills/dispatch ~/.agent
 | Claude Code | [`run_claude.py`](skills/dispatch/scripts/run_claude.py) | 要判断力的活、带一块、独立审查 | [claude-code.md](skills/dispatch/references/claude-code.md) |
 
 ```bash
-python run_<执行方>.py --task <任务书.md> --mode read|write|full \
-    [--workdir 目录] [--model 模型] [--resume 会话] [--add-dir 目录] [--require-closed 程序] [-- 其他 CLI 参数]
+python3 run_<执行方>.py --task <任务书.md> --mode read|write|full \
+    [--workdir 目录] [--model 模型] [--effort 强度] [--resume 会话] [--add-dir 目录] \
+    [--require-closed 程序] [--keep-env 变量名] [--dry-run] [-- 其他 CLI 参数]
 ```
 
-Claude Code 的启动脚本会清掉从父会话继承来的 `ANTHROPIC_*`、`CLAUDE_CODE_*` 环境变量，
-让子会话走它自己的登录。
+从 Claude Code 会话里启动时，Claude Code 的启动脚本会清掉父会话导出的 `ANTHROPIC_*`、
+`CLAUDE_CODE_*` 环境变量，让子会话走它自己的登录。确实要保留的用 `--keep-env 变量名`。
 
 **发布前实测**（Windows，只读冒烟任务，各 CLI 最便宜的模型）：Codex CLI 0.172.0 和
 Claude Code 2.1.333 端到端跑通，包括续用会话。Gemini CLI 0.65.0 能正确启动，但测试账号没有使用资格，
@@ -147,8 +149,8 @@ Claude Code 2.1.333 端到端跑通，包括续用会话。Gemini CLI 0.65.0 能
 <p align="center">
   <a href="docs/case-study.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-dark.svg">
-      <img src="docs/images/timeline-light.svg" width="900" alt="案例时间线：一个打底批次，四个交叠的批次，每批各有第二轮复验，最后统一集成和终审。">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline-zh-dark.svg">
+      <img src="docs/images/timeline-zh-light.svg" width="900" alt="案例时间线：一个打底批次，四个交叠的批次，每批各有第二轮复验，最后统一集成和终审。">
     </picture>
   </a>
 </p>
@@ -189,7 +191,7 @@ tests/                          启动脚本测试、内容检查、真客户端
 欢迎提 issue 和 PR：别的执行方 CLI 的说明、把某条原则写得更准、新的真实案例。脚本保持零依赖。
 
 ```bash
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 CI 在 Linux、macOS 和 Windows 上跑同一套测试。[`tests/skill-prompts.md`](tests/skill-prompts.md)

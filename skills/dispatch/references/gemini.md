@@ -2,6 +2,11 @@
 
 What is specific to the official Gemini CLI. The general flow is in [../SKILL.md](../SKILL.md).
 
+> Status: the launcher's command line is covered by tests, but a full run has not yet been verified
+> against a live Gemini CLI session (the account used for release checks was not eligible). Treat the
+> first run on your machine as a smoke test: check `<brief>_gemini.err.log` and that `_last.md`
+> holds the reply.
+
 ## Install and sign in
 
 Install the Gemini CLI and sign in yourself, using one of the authentication methods its own

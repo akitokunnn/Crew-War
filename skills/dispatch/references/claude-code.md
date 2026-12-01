@@ -10,9 +10,11 @@ launcher runs the child with **its own** login.
 
 When you dispatch from inside another Claude Code session, the parent exports `ANTHROPIC_*` and
 `CLAUDE_CODE_*` variables (credentials, session ids, socket paths). A child that inherits them can
-borrow the parent's credentials or be mistaken for the parent session. The launcher clears both
-families before starting; keep a specific one with `--keep-env NAME` if you set it on purpose (for
-example an API key you want the child to use). `CLAUDE_CONFIG_DIR` is not cleared.
+borrow the parent's credentials or be mistaken for the parent session. When the launcher sees it is
+running inside a session, it clears both families before starting; keep a specific one with
+`--keep-env NAME` if you set it on purpose (for example an API key or a cloud-provider switch you
+want the child to use). Started from a plain terminal it clears nothing. `CLAUDE_CONFIG_DIR` and
+`CLAUDE_CODE_GIT_BASH_PATH` are always kept. `--dry-run` lists what would be cleared.
 
 ## Good at
 

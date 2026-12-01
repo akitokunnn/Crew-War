@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
-<title>Timeline of the case study</title><desc>Batch A lays a green baseline and frozen interfaces, then five blocks build in parallel while the test line writes end-to-end tests. Batches C, B, D and A+ start later and overlap. Each batch merges the mainline back in for a second review round (R2). One integration leader then merges everything, runs the full suite, real-AI runs and a walkthrough, and an independent final review follows.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>Timeline of the case study</title><desc>Batch A lays a green baseline and frozen interfaces, then its blocks build in parallel while the test line writes end-to-end tests. Batches B, C, D and A+ start later and overlap. Each batch merges the mainline back in for a second review round (R2). One integration leader then merges everything, runs the full suite, real-AI runs and a walkthrough, and an independent final review follows.</desc>
 <defs><marker id="a-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker><marker id="a-user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker><marker id="a-lead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker><marker id="a-leader" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker><marker id="a-exe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6700"/></marker><marker id="a-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker><marker id="a-dog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bc4c00"/></marker></defs>
 <text x="150" y="71" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Batch A</text>
 <line x1="170" y1="88" x2="1170" y2="88" stroke="#d1d9e0" stroke-width="1"/>
 <text x="150" y="121" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Test line</text>
 <line x1="170" y1="138" x2="1170" y2="138" stroke="#d1d9e0" stroke-width="1"/>
-<text x="150" y="171" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Batch C</text>
+<text x="150" y="171" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Batch B</text>
 <line x1="170" y1="188" x2="1170" y2="188" stroke="#d1d9e0" stroke-width="1"/>
-<text x="150" y="221" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Batch B</text>
+<text x="150" y="221" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Batch C</text>
 <line x1="170" y1="238" x2="1170" y2="238" stroke="#d1d9e0" stroke-width="1"/>
 <text x="150" y="271" text-anchor="end" font-size="16" font-weight="600" fill="#1f2328">Batch D</text>
 <line x1="170" y1="288" x2="1170" y2="288" stroke="#d1d9e0" stroke-width="1"/>
@@ -25,14 +25,14 @@
 <text x="400.0" y="120" text-anchor="middle" font-size="14.5" fill="#1f2328">end-to-end suite from usage paths</text>
 <rect x="604" y="98" width="96" height="34" rx="8" fill="#cf222e2d" stroke="#cf222e" stroke-width="1.4"/>
 <text x="652.0" y="120" text-anchor="middle" font-size="14.5" fill="#1f2328">review</text>
-<rect x="440" y="148" width="350" height="34" rx="8" fill="#1a7f372d" stroke="#1a7f37" stroke-width="1.4"/>
-<text x="615.0" y="170" text-anchor="middle" font-size="14.5" fill="#1f2328">blocks · merge · review</text>
-<rect x="794" y="148" width="86" height="34" rx="8" fill="#9a67002d" stroke="#9a6700" stroke-width="1.4"/>
-<text x="837.0" y="170" text-anchor="middle" font-size="14.5" fill="#1f2328">R2</text>
-<rect x="520" y="198" width="330" height="34" rx="8" fill="#1a7f372d" stroke="#1a7f37" stroke-width="1.4"/>
-<text x="685.0" y="220" text-anchor="middle" font-size="14.5" fill="#1f2328">blocks · merge · review</text>
-<rect x="854" y="198" width="71" height="34" rx="8" fill="#9a67002d" stroke="#9a6700" stroke-width="1.4"/>
-<text x="889.5" y="220" text-anchor="middle" font-size="14.5" fill="#1f2328">R2</text>
+<rect x="520" y="148" width="330" height="34" rx="8" fill="#1a7f372d" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="685.0" y="170" text-anchor="middle" font-size="14.5" fill="#1f2328">blocks · merge · review</text>
+<rect x="854" y="148" width="71" height="34" rx="8" fill="#9a67002d" stroke="#9a6700" stroke-width="1.4"/>
+<text x="889.5" y="170" text-anchor="middle" font-size="14.5" fill="#1f2328">R2</text>
+<rect x="440" y="198" width="350" height="34" rx="8" fill="#1a7f372d" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="615.0" y="220" text-anchor="middle" font-size="14.5" fill="#1f2328">blocks · merge · review</text>
+<rect x="794" y="198" width="86" height="34" rx="8" fill="#9a67002d" stroke="#9a6700" stroke-width="1.4"/>
+<text x="837.0" y="220" text-anchor="middle" font-size="14.5" fill="#1f2328">R2</text>
 <rect x="700" y="248" width="160" height="34" rx="8" fill="#1a7f372d" stroke="#1a7f37" stroke-width="1.4"/>
 <text x="780.0" y="270" text-anchor="middle" font-size="14.5" fill="#1f2328">blocks · review</text>
 <rect x="864" y="248" width="61" height="34" rx="8" fill="#9a67002d" stroke="#9a6700" stroke-width="1.4"/>
@@ -43,19 +43,19 @@
 <text x="904.5" y="320" text-anchor="middle" font-size="14.5" fill="#1f2328">R2</text>
 <rect x="936" y="348" width="232" height="34" rx="8" fill="#8250df2d" stroke="#8250df" stroke-width="1.4"/>
 <text x="1052.0" y="370" text-anchor="middle" font-size="14.5" fill="#1f2328">merge · suite · final review</text>
-<line x1="930" y1="34" x2="930" y2="386" stroke="#8250df" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="930" y1="34" x2="930" y2="386" stroke="#8250df" stroke-width="1.6" stroke-dasharray="5 5"/>
 <text x="930" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#8250df">merge</text>
-<path d="M172,412 L1168,412" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
-<text x="172" y="436" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">start</text>
-<text x="1168" y="436" text-anchor="end" font-size="14" font-weight="400" fill="#59636e">time →</text>
-<rect x="240" y="426" width="12" height="12" rx="3" fill="#0969da2d" stroke="#0969da"/>
-<text x="258" y="436" text-anchor="start" font-size="13.5" font-weight="400" fill="#59636e">foundation</text>
-<rect x="350.0" y="426" width="12" height="12" rx="3" fill="#1a7f372d" stroke="#1a7f37"/>
-<text x="368.0" y="436" text-anchor="start" font-size="13.5" font-weight="400" fill="#59636e">building</text>
-<rect x="445.6" y="426" width="12" height="12" rx="3" fill="#cf222e2d" stroke="#cf222e"/>
-<text x="463.6" y="436" text-anchor="start" font-size="13.5" font-weight="400" fill="#59636e">review</text>
-<rect x="526.8000000000001" y="426" width="12" height="12" rx="3" fill="#9a67002d" stroke="#9a6700"/>
-<text x="544.8000000000001" y="436" text-anchor="start" font-size="13.5" font-weight="400" fill="#59636e">R2: merge mainline in, review again</text>
-<rect x="816.8000000000001" y="426" width="12" height="12" rx="3" fill="#8250df2d" stroke="#8250df"/>
-<text x="834.8000000000001" y="436" text-anchor="start" font-size="13.5" font-weight="400" fill="#59636e">integration</text>
+<path d="M172,408 L1168,408" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<text x="172" y="432" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">start</text>
+<text x="1168" y="432" text-anchor="end" font-size="14" font-weight="400" fill="#59636e">time →</text>
+<rect x="278.91999999999996" y="457" width="13" height="13" rx="3" fill="#0969da2d" stroke="#0969da"/>
+<text x="297.91999999999996" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">foundation</text>
+<rect x="403.31999999999994" y="457" width="13" height="13" rx="3" fill="#1a7f372d" stroke="#1a7f37"/>
+<text x="422.31999999999994" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">building</text>
+<rect x="512.04" y="457" width="13" height="13" rx="3" fill="#cf222e2d" stroke="#cf222e"/>
+<text x="531.04" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">review</text>
+<rect x="605.0799999999999" y="457" width="13" height="13" rx="3" fill="#9a67002d" stroke="#9a6700"/>
+<text x="624.0799999999999" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">R2: merge the mainline in, review again</text>
+<rect x="956.8399999999999" y="457" width="13" height="13" rx="3" fill="#8250df2d" stroke="#8250df"/>
+<text x="975.8399999999999" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">integration</text>
 </svg>

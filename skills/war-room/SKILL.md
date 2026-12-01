@@ -1,6 +1,6 @@
 ---
 name: war-room
-description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with committed code, temporary copies cleaned up, and a report written for this task. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents", "do it the usual way".
+description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with committed code, temporary copies cleaned up, and a report written for this task. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents".
 ---
 
 # War room: big work, user at both ends
@@ -89,8 +89,9 @@ One batch, one core goal. Get one core usage path working end to end before wide
 
 ## 5. Building
 
-- **Start everything at once**: the leaders, the reviewer setup, the narrator, the watchdog, the test
-  line, and three shared files: the board, the progress log, the user's words.
+- **Start what the size needs, together**: for a full war room that is usually the leaders, the
+  reviewer setup, the narrator, the watchdog, the test line, and three shared files (the board, the
+  progress log, the user's words). Smaller runs leave out what they do not need.
 - Each leader's brief is complete: paths to the three documents, this block's usage paths and share
   of the work, where to change things, whom it depends on, whom it reports to. Every block runs
   explore -> build -> reviewer; nothing is done before the reviewer passes it.
@@ -134,8 +135,8 @@ One batch, one core goal. Get one core usage path working end to end before wide
   tell what happened, entry points it cannot find, inconsistent names, waits after a click, and
   panels that disturb the main window.
 - **Benchmark**: if the project has one, run it when the user said to and compare with the last version.
-- **Git**: merge where the project's rules say the user tries things. Push, merge to main or release
-  only when the user says so. Remove every temporary copy and branch before finishing; back up
+- **Git**: merge into the branch the project uses for integration; if there is no rule, ask. Push,
+  merge to the main branch or release only when the user says so. Remove every temporary copy and branch before finishing; back up
   anything useful first.
 - **Report**:
   - designed for this task, not a template; worth looking at;
@@ -143,7 +144,7 @@ One batch, one core goal. Get one core usage path working end to end before wide
     evidence along the way, have whoever knows the work best write it;
   - critique it before sending: does the first screen give the conclusion? what will the user ask?
     is "what the AI decided for you" visible? are next steps and the code location clear?
-  - at most three to five things the user should try by hand;
+  - only a few things the user should try by hand;
   - the last line says where the code is.
 - Turn the user's follow-up questions and complaints about the report into principles for the next one.
 
@@ -156,6 +157,7 @@ One batch, one core goal. Get one core usage path working end to end before wide
 - Write the user's decisions into the user's-words log and the plan when they are made, not only in chat.
 - An executor's verbal conclusion is not acceptance: look at the test numbers and screenshots yourself.
 - What the user hears is always the short version. Answer a small side question in a sentence or two first.
-- When the user corrects how you work, update this skill (or your own notes) in the same turn:
-  **distil it into a principle**; keep specific commands, numbers and incident stories in the
-  project's notes or the batch notes. Keep only rules that are currently true; delete stale ones.
+- When the user corrects how you work, record it in the same turn in the project's notes or your
+  memory, **distilled into a principle**; specific commands, numbers and incident stories belong in
+  the project's notes or the batch notes. Ask before editing an installed skill, since it may be
+  shared with others. Keep only rules that are currently true; delete stale ones.

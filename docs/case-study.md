@@ -17,7 +17,7 @@ went wrong, what we changed, and which principle each lesson became.
 
 ## The shape of the run
 
-| | |
+| Measure | Value |
 |---|---|
 | Wall-clock time | {{TBD}} hours, start to final review |
 | Batches | 5 (one foundation batch, four that branched from it) |
@@ -135,4 +135,4 @@ Choose trial models that match real use. (war-room, sections 1 and 8)
 At the start: a round of questions, the core document's short version, and an approval.
 In between: {{TBD}} questions, each one in the five cases that need the user.
 At the end: a report built for this release, with the conclusion on the first screen, what the AI
-decided on the user's behalf, three to five things to try by hand, and where the code is.
+decided on the user's behalf, a few things to try by hand, and where the code is.

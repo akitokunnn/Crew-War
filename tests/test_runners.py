@@ -232,16 +232,22 @@ class TestCommandShapes(unittest.TestCase):
 
 
 class TestEnvironment(unittest.TestCase):
-    def test_claude_clears_parent_session_variables(self):
+    def test_claude_clears_parent_session_variables_inside_a_session(self):
         env = {"ANTHROPIC_API_KEY": "x", "ANTHROPIC_BASE_URL": "y", "CLAUDE_CODE_SESSION_ID": "z",
-               "CLAUDECODE": "1", "CLAUDE_CONFIG_DIR": "/tmp/cfg", "PATH": "p"}
-        out = _runner.scrub_env(env, run_claude.CLEAR_PREFIXES, _runner.PARENT_SESSION_NAMES, [])
-        self.assertEqual(out, {"CLAUDE_CONFIG_DIR": "/tmp/cfg", "PATH": "p"})
+               "CLAUDECODE": "1", "CLAUDE_CONFIG_DIR": "/tmp/cfg", "CLAUDE_CODE_GIT_BASH_PATH": "b", "PATH": "p"}
+        out, cleared = run_claude.child_env(env, [])
+        self.assertEqual(out, {"CLAUDE_CONFIG_DIR": "/tmp/cfg", "CLAUDE_CODE_GIT_BASH_PATH": "b", "PATH": "p"})
+        self.assertIn("ANTHROPIC_API_KEY", cleared)
+
+    def test_claude_keeps_everything_from_a_plain_terminal(self):
+        env = {"ANTHROPIC_API_KEY": "x", "CLAUDE_CODE_USE_BEDROCK": "1", "PATH": "p"}
+        out, cleared = run_claude.child_env(env, [])
+        self.assertEqual(out, env)
+        self.assertEqual(cleared, [])
 
     def test_keep_env_overrides_the_clearing(self):
         env = {"ANTHROPIC_API_KEY": "x", "CLAUDE_CODE_SESSION_ID": "z"}
-        out = _runner.scrub_env(env, run_claude.CLEAR_PREFIXES, _runner.PARENT_SESSION_NAMES,
-                                ["ANTHROPIC_API_KEY"])
+        out, _ = run_claude.child_env(env, ["ANTHROPIC_API_KEY"])
         self.assertEqual(out, {"ANTHROPIC_API_KEY": "x"})
 
     def test_other_executors_drop_only_parent_session_identity(self):

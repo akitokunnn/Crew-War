@@ -3,10 +3,11 @@
 
     python run_claude.py --task <brief.md> --mode read|write|full [--model M] [--effort E] [--resume ID]
 
-Before starting, the launcher clears ANTHROPIC_* and CLAUDE_CODE_* variables inherited from a
-parent session, so the child signs in with its own login instead of borrowing the parent's
-credentials or session identity. Keep one with --keep-env NAME if you set it on purpose.
-CLAUDE_CONFIG_DIR is kept, so you can point the child at an isolated config folder.
+When it is started from inside a Claude Code session, the launcher clears the ANTHROPIC_* and
+CLAUDE_CODE_* variables that session exported, so the child signs in with its own login instead of
+borrowing the parent's credentials or session identity. Keep one with --keep-env NAME if you set it
+on purpose (for example an API key). Started from a plain terminal, nothing is cleared.
+CLAUDE_CONFIG_DIR and CLAUDE_CODE_GIT_BASH_PATH are always kept.
 
 Outputs next to the brief: <brief>_last.md, <brief>_claude.log (JSON result), <brief>_claude.err.log.
 See _runner.py for exit codes and the shared options.
@@ -28,6 +29,18 @@ PERMISSION = {
     "full": ["--dangerously-skip-permissions"],
 }
 CLEAR_PREFIXES = ("ANTHROPIC_",) + _runner.PARENT_SESSION_PREFIXES
+# Variables a Claude Code session sets for its children; any of them means "started from inside a session".
+PARENT_MARKERS = ("CLAUDECODE", "CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_ENTRYPOINT")
+# User configuration, not something the parent session injected.
+ALWAYS_KEEP = ("CLAUDE_CODE_GIT_BASH_PATH",)
+
+
+def child_env(environ, keep):
+    if not any(k in environ for k in PARENT_MARKERS):
+        return dict(environ), []
+    env = _runner.scrub_env(dict(environ), CLEAR_PREFIXES, _runner.PARENT_SESSION_NAMES,
+                            list(keep) + list(ALWAYS_KEEP))
+    return env, sorted(set(environ) - set(env))
 
 
 def parse(raw: str) -> _runner.Parsed:
@@ -51,8 +64,9 @@ def make_plan(args, extra, task, workdir: Path, bin_path: str, last: Path) -> _r
     for d in args.add_dir:
         argv += ["--add-dir", str(Path(d).resolve())]
     argv += extra
-    env = _runner.scrub_env(dict(os.environ), CLEAR_PREFIXES, _runner.PARENT_SESSION_NAMES, args.keep_env)
-    return _runner.Plan(argv=argv, cwd=workdir, env=env, parse=parse)
+    env, cleared = child_env(os.environ, args.keep_env)
+    notes = ["cleared parent-session variables: " + (", ".join(cleared) if cleared else "none")]
+    return _runner.Plan(argv=argv, cwd=workdir, env=env, parse=parse, notes=notes)
 
 
 def add_args(p) -> None:

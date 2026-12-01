@@ -100,7 +100,11 @@ Every brief carries:
 
 Line numbers from an earlier survey are starting points; tell the executor to re-check them.
 
-## 6. Coding requirements (paste into every build brief)
+## 6. Coding requirements (the default stance; paste into every build brief)
+
+These suit code whose callers you control. A library or service with outside users may need
+compatibility layers or configuration switches on purpose: confirm the stance with the user for a
+new project and record it in the project's rules.
 
 ```
 - No defensive code: no silent fallbacks (quietly returning empty, a default, or early on error),
@@ -160,7 +164,9 @@ python <skill-dir>/scripts/run_claude.py --task <brief.md> --mode read|write|ful
   `--` goes to the CLI unchanged.
 
 Run launchers in the background with a generous timeout, then wait for the completion notice. Do
-not poll the log or sleep in a loop; look once if the user asks how it is going. Give the
+not poll the log or sleep in a loop; look once if the user asks how it is going. If your client has
+no background completion notice, run the launcher in the foreground with a long timeout, or check
+once per turn whether it is still running (the war-room watchdog's `--once` mode does this). Give the
 background job a description that names the executor and the task, so a list of running jobs reads
 at a glance.
 

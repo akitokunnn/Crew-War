@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>作战室怎么运转</title><desc>你只在开头和结尾和领头说话。领头开各块 Leader 和一条测试线。Leader 给执行方（Codex、Gemini CLI 或 Claude Code）写任务书，并亲自复跑结果，因为执行方的汇报只是说法。验收员检查每一块，有轮数上限；看门狗在没人干活时叫醒领头。</desc>
+<defs><marker id="a-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker><marker id="a-user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker><marker id="a-lead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker><marker id="a-leader" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker><marker id="a-exe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6700"/></marker><marker id="a-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker><marker id="a-dog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bc4c00"/></marker></defs>
+<rect x="30" y="40" width="200" height="120" rx="12" fill="#8250df19" stroke="#8250df" stroke-width="1.6"/>
+<text x="130.0" y="83.0" text-anchor="middle" font-size="19" font-weight="700" fill="#8250df">你</text>
+<text x="130.0" y="105.0" text-anchor="middle" font-size="15.5" fill="#1f2328">说你想要什么</text>
+<text x="130.0" y="127.0" text-anchor="middle" font-size="15.5" fill="#1f2328">一起敲定核心文档</text>
+<rect x="30" y="480" width="200" height="120" rx="12" fill="#8250df19" stroke="#8250df" stroke-width="1.6"/>
+<text x="130.0" y="523.0" text-anchor="middle" font-size="19" font-weight="700" fill="#8250df">你</text>
+<text x="130.0" y="545.0" text-anchor="middle" font-size="15.5" fill="#1f2328">亲手试几项</text>
+<text x="130.0" y="567.0" text-anchor="middle" font-size="15.5" fill="#1f2328">点通过报告</text>
+<path d="M130,160 L130,480" fill="none" stroke="#8250df" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="87.5" y="291" width="85.0" height="23" rx="4" fill="#ffffff"/>
+<text x="130" y="306" text-anchor="middle" font-size="15" font-weight="600" fill="#8250df">中间不打扰</text>
+<rect x="69.0" y="316" width="122.0" height="22" rx="4" fill="#ffffff"/>
+<text x="130" y="330" text-anchor="middle" font-size="14" font-weight="400" fill="#59636e">只在五种情况找你</text>
+<rect x="300" y="40" width="540" height="120" rx="12" fill="#0969da19" stroke="#0969da" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="570.0" y="72.0" text-anchor="middle" font-size="19" font-weight="700" fill="#0969da">每个 AI 开工都带上</text>
+<text x="570.0" y="94.0" text-anchor="middle" font-size="15.5" fill="#1f2328">项目主轴 · 核心文档 · 模块文档</text>
+<text x="570.0" y="116.0" text-anchor="middle" font-size="15.5" fill="#1f2328">板：跨块的事，编号、只追加</text>
+<text x="570.0" y="138.0" text-anchor="middle" font-size="15.5" fill="#1f2328">你的原话：原样记录，不改</text>
+<rect x="300" y="250" width="220" height="140" rx="12" fill="#0969da19" stroke="#0969da" stroke-width="1.6"/>
+<text x="410.0" y="292.0" text-anchor="middle" font-size="19" font-weight="700" fill="#0969da">领头</text>
+<text x="410.0" y="314.0" text-anchor="middle" font-size="15.5" fill="#1f2328">和你对齐</text>
+<text x="410.0" y="336.0" text-anchor="middle" font-size="15.5" fill="#1f2328">写核心文档</text>
+<text x="410.0" y="358.0" text-anchor="middle" font-size="15.5" fill="#1f2328">开 Leader · 交报告</text>
+<path d="M230,100 C268,100 262,300 298,300" fill="none" stroke="#8250df" stroke-width="1.8" marker-end="url(#a-user)"/>
+<rect x="243.0" y="182" width="38.0" height="22" rx="4" fill="#ffffff"/>
+<text x="262" y="196" text-anchor="middle" font-size="14" font-weight="600" fill="#8250df">开头</text>
+<path d="M300,350 C262,350 268,540 232,540" fill="none" stroke="#8250df" stroke-width="1.8" marker-end="url(#a-user)"/>
+<rect x="243.0" y="438" width="38.0" height="22" rx="4" fill="#ffffff"/>
+<text x="262" y="452" text-anchor="middle" font-size="14" font-weight="600" fill="#8250df">收尾</text>
+<rect x="584" y="178" width="272" height="334" rx="16" fill="none" stroke="#cf222e" stroke-width="1.4" stroke-dasharray="6 5"/>
+<path d="M520,320 L556,320" fill="none" stroke="#8c959f" stroke-width="1.8"/>
+<path d="M556,235 L556,455" fill="none" stroke="#8c959f" stroke-width="1.8"/>
+<rect x="600" y="190" width="240" height="90" rx="12" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="720.0" y="229.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1a7f37">Leader · A 块</text>
+<text x="720.0" y="251.0" text-anchor="middle" font-size="15.5" fill="#1f2328">写任务书 · 复跑 · 提交</text>
+<path d="M556,235 L598,235" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#a-line)"/>
+<rect x="600" y="300" width="240" height="90" rx="12" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="720.0" y="339.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1a7f37">Leader · B 块</text>
+<text x="720.0" y="361.0" text-anchor="middle" font-size="15.5" fill="#1f2328">写任务书 · 复跑 · 提交</text>
+<path d="M556,345 L598,345" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#a-line)"/>
+<rect x="600" y="410" width="240" height="90" rx="12" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="720.0" y="449.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1a7f37">测试线</text>
+<text x="720.0" y="471.0" text-anchor="middle" font-size="15.5" fill="#1f2328">按使用路径写端到端测试</text>
+<path d="M556,455 L598,455" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#a-line)"/>
+<path d="M856,345 L885,345" fill="none" stroke="#8c959f" stroke-width="1.8"/>
+<path d="M885,235 L885,455" fill="none" stroke="#8c959f" stroke-width="1.8"/>
+<rect x="930" y="190" width="240" height="90" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="1050.0" y="229.0" text-anchor="middle" font-size="19" font-weight="700" fill="#9a6700">Codex</text>
+<text x="1050.0" y="251.0" text-anchor="middle" font-size="15.5" fill="#1f2328">死板的长活</text>
+<path d="M885,235 L928,235" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#a-line)"/>
+<rect x="930" y="300" width="240" height="90" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="1050.0" y="339.0" text-anchor="middle" font-size="19" font-weight="700" fill="#9a6700">Gemini CLI</text>
+<text x="1050.0" y="361.0" text-anchor="middle" font-size="15.5" fill="#1f2328">看截图、审视觉</text>
+<path d="M885,345 L928,345" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#a-line)"/>
+<rect x="930" y="410" width="240" height="90" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="1050.0" y="449.0" text-anchor="middle" font-size="19" font-weight="700" fill="#9a6700">Claude Code</text>
+<text x="1050.0" y="471.0" text-anchor="middle" font-size="15.5" fill="#1f2328">要判断的活、审查</text>
+<path d="M885,455 L928,455" fill="none" stroke="#8c959f" stroke-width="1.8" marker-end="url(#a-line)"/>
+<text x="1050" y="176" text-anchor="middle" font-size="14" font-weight="600" fill="#59636e">任务书 ⇄ 汇报</text>
+<rect x="600" y="530" width="240" height="80" rx="12" fill="#cf222e19" stroke="#cf222e" stroke-width="1.6"/>
+<text x="720.0" y="564.0" text-anchor="middle" font-size="19" font-weight="700" fill="#cf222e">验收员</text>
+<text x="720.0" y="586.0" text-anchor="middle" font-size="15.5" fill="#1f2328">查每一块 · 有轮数上限</text>
+<path d="M720,528 L720,516" fill="none" stroke="#cf222e" stroke-width="1.8" marker-end="url(#a-rev)"/>
+<rect x="300" y="530" width="220" height="80" rx="12" fill="#bc4c0019" stroke="#bc4c00" stroke-width="1.6"/>
+<text x="410.0" y="564.0" text-anchor="middle" font-size="19" font-weight="700" fill="#bc4c00">看门狗</text>
+<text x="410.0" y="586.0" text-anchor="middle" font-size="15.5" fill="#1f2328">没人动就叫醒领头</text>
+<path d="M410,528 L410,392" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a-dog)"/>
+<rect x="930" y="530" width="240" height="80" rx="12" fill="none" stroke="#59636e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="1050.0" y="564.0" text-anchor="middle" font-size="19" font-weight="700" fill="#59636e">汇报只是说法</text>
+<text x="1050.0" y="586.0" text-anchor="middle" font-size="15.5" fill="#1f2328">Leader 复跑测试、看 diff</text>
+</svg>

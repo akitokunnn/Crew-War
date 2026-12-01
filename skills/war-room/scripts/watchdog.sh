@@ -41,7 +41,7 @@ while [ $# -gt 0 ]; do
     -P) procs=1; proc_re=$2; shift 2 ;;
     -x) excludes+=("$2"); shift 2 ;;
     --once) once=1; shift ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
     -*) echo "unknown option: $1" >&2; exit 64 ;;
     *) dirs+=("$1"); shift ;;
   esac

@@ -15,7 +15,7 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#executors">Executors</a> ·
-  <a href="#case-study">Case study</a> ·
+  <a href="#case-study">Case&nbsp;study</a> ·
   <a href="#repository-layout">Layout</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
@@ -82,18 +82,20 @@ them. See [Claude Code skills](https://code.claude.com/docs/en/skills) and
 ## Quickstart
 
 1. **Install both skills** as above.
-2. **Smoke-test an executor** on a throwaway folder. This one is read-only:
+2. **Smoke-test an executor** on a throwaway folder. This one is read-only (bash or Git Bash; use
+   `python` instead of `python3` where that is the name, and `~/.agents/skills/...` if you installed
+   for Codex):
 
    ```bash
    mkdir -p /tmp/awr-smoke && echo hello > /tmp/awr-smoke/a.txt
-   python ~/.claude/skills/dispatch/scripts/run_claude.py \
+   python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
        --task ~/agent-war-room/examples/smoke/list-files_brief.md \
        --mode read --workdir /tmp/awr-smoke
    ```
 
    You should see `claude exit=0 ...` and the file list in
    `examples/smoke/list-files_brief_last.md`. Swap in `run_codex.py` or `run_gemini.py` for the
-   other executors.
+   other executors. Add `--dry-run` to print the command without calling any AI.
 3. **Ask your agent for something big**, in your own words:
 
    > *"Use the war room for this: shared lists in our to-do app. Two people edit the same list, changes show up on the other phone within seconds, nothing typed offline is lost."*
@@ -136,12 +138,14 @@ the exit code.
 | Claude Code | [`run_claude.py`](skills/dispatch/scripts/run_claude.py) | Judgment-heavy work, leading a block, independent review | [claude-code.md](skills/dispatch/references/claude-code.md) |
 
 ```bash
-python run_<executor>.py --task <brief.md> --mode read|write|full \
-    [--workdir DIR] [--model M] [--resume SESSION] [--add-dir DIR] [--require-closed PROGRAM] [-- extra CLI args]
+python3 run_<executor>.py --task <brief.md> --mode read|write|full \
+    [--workdir DIR] [--model M] [--effort E] [--resume SESSION] [--add-dir DIR] \
+    [--require-closed PROGRAM] [--keep-env NAME] [--dry-run] [-- extra CLI args]
 ```
 
-The Claude Code launcher clears `ANTHROPIC_*` and `CLAUDE_CODE_*` variables inherited from a parent
-session, so the child uses its own login.
+Started from inside a Claude Code session, the Claude Code launcher clears the `ANTHROPIC_*` and
+`CLAUDE_CODE_*` variables that session exported, so the child uses its own login. Keep one on purpose
+with `--keep-env NAME`.
 
 **Release checks** (Windows, read-only smoke task, cheapest model of each CLI): Codex CLI 0.172.0 and
 Claude Code 2.1.333 ran end to end, including resuming a session. Gemini CLI 0.65.0 was launched
@@ -199,7 +203,7 @@ Issues and pull requests are welcome: executor notes for other CLIs, sharper wor
 case studies. Keep the scripts dependency-free.
 
 ```bash
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 CI runs the same suite on Linux, macOS and Windows. [`tests/skill-prompts.md`](tests/skill-prompts.md)
