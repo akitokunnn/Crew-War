@@ -1,0 +1,212 @@
+---
+name: dispatch
+description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers who gets which job, how to write the brief, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it"; or when you need a wide read of code or logs and only want the conclusion.
+---
+
+# Dispatch: one dispatcher, several executors
+
+You are the **dispatcher**: you talk to the user, own every judgment call, write the brief, and
+accept or reject the result. An **executor** is another AI CLI that does bounded work from a
+written brief and reports back. The executor's report is a claim; your own re-run is the evidence.
+
+The user's and the project's own rules come first (CLAUDE.md, AGENTS.md, memory, personal notes).
+Where they disagree with this skill about confirmations, commits, pushes or sign-offs, follow them.
+
+Executor specifics (commands, login, sandbox, sessions) live in `references/<executor>.md`.
+Brief and delivery templates are in [references/templates.md](references/templates.md).
+
+## 1. Roles
+
+| Role | Does | Does not |
+|---|---|---|
+| Dispatcher (you) | Understand the request, split it, decide order and scope, record the user's decisions, write briefs, launch, re-run and accept, commit | Make business decisions for the user; accept an executor's word as proof |
+| Executor | Read widely and summarize with `file:line` evidence; or build from a brief: edit code, write tests, run builds and tests, write a delivery note | Commit or push; start or stop production services; touch production data; add dependencies; change architecture contracts; decide business rules |
+
+Splitting, ordering, scope and the acceptance bar stay with the dispatcher. An executor that finds
+the brief's premise wrong stops and says so in its delivery; it does not redesign the task.
+
+## 2. Who gets which job
+
+Pick by the work, not by habit, and say which you picked and why.
+
+- **Long, rigid, quota-hungry work** (wide reads, batch edits, running test suites, taking many
+  screenshots) goes to whichever executor has the most headroom and is steady at following a
+  precise brief. A cheaper, stable model is usually right here.
+- **Hard or creative work** (a stubborn root cause, critiquing a plan, design trade-offs) goes to the
+  strongest model you have, with more reasoning effort.
+- **Visual review** (judging screenshots for layout and taste) suits an executor with strong vision,
+  in a fresh one-off session per review.
+- Keep understanding, judgment and talking to the user for yourself. The user should never have to
+  read an executor's raw output; they get your short summary.
+- Do not switch on premium or "fast" service tiers unless the user asked. Background work
+  multiplies cost quietly.
+- Do not pin a model or effort level in a project's long-lived rules. Choose per task by difficulty;
+  when unsure, ask.
+
+## 3. Reading: what you read and what you delegate
+
+Your context is for judgment. Read yourself what a decision depends on: entry points, the key call
+chain, the interface you will change and its direct callers, files the user named.
+
+Delegate a read when it clearly spans more than a handful of files, or when you only need the
+conclusion: "list every place that does X", long logs, large specs, third-party source.
+
+A read brief states numbered questions that each feed a decision, the scope and exclusions, the
+fields each finding must carry (`file:line`, a line or two of the original text, what happens,
+the conclusion) and a length cap. **Before using the result, open two or three of the most
+important findings yourself.** If one does not match, send the whole read back or narrow it.
+
+Reads and builds can run in parallel only when the build does not touch the files being read;
+otherwise read from a snapshot (`git worktree add --detach <ignored-dir>/<name> <commit>`).
+
+## 4. The life of one request
+
+1. Read the key parts; delegate the wide reads.
+2. Explain the current state to the user as a business flow with an example ("at step 3 the order
+   is saved before payment is confirmed"), with code names only as secondary pointers. Users who see
+   the flow often propose the structural fix themselves.
+3. Offer options with a recommendation; the user decides.
+4. For risky or tangled changes, run a read-only survey first and spot-check it.
+5. Write the plan, recording each user decision with its date, then the build brief.
+6. Launch; wait for the completion notice.
+7. Accept (section 8) or send back (section 9). Commit only this task's files.
+
+User decisions are written down where they will be read again (the plan, the brief, the commit
+message), never left only in chat. Tasks that touch the same files or the same chain run one after
+another, not in parallel. What cannot be measured is written as "not measured" with the reason.
+
+## 5. Writing the brief
+
+Keep briefs and outputs in a git-ignored task folder inside the project (check `.gitignore`; ask if
+there is none). Name files by what they are about (`checkout-retry_brief.md`), not by number; a
+second round adds "round 2" to the name.
+
+Every brief carries:
+
+- **A role line**: who dispatches and reviews, who executes, and that conflicting role descriptions
+  in repository docs do not apply to this task.
+- **The goal in the user's words.** Quote the source document; do not paraphrase the vision.
+- **Scope**: numbered items, each marked with who decided it (user or dispatcher), and an explicit
+  "out of scope" list.
+- **Permissions and red lines**: no commit or push, no production data or processes, no new
+  dependencies; temporary fixtures the test creates and deletes itself are fine (say so, or the
+  executor will over-read "don't touch the database").
+- **The coding requirements and error-handling principles below**, pasted, not referenced.
+- **Tests**: run the baseline before changing anything and list known failures; new tests cover the
+  success path, injected failures, idempotency and edges; the set of new failures must be empty.
+- **Delivery**: what to write and where (template C), and the ban on "should work" conclusions.
+- Optionally: "Before each step, say in a sentence what you are about to do and why." It makes the
+  log readable when you need to find where things went wrong.
+
+Line numbers from an earlier survey are starting points; tell the executor to re-check them.
+
+## 6. Coding requirements (paste into every build brief)
+
+```
+- No defensive code: no silent fallbacks (quietly returning empty, a default, or early on error),
+  no default-value fallbacks, no compatibility switches, no environment-variable overrides.
+- No new broad catches ("catch everything and carry on"), except ones the brief lists by name;
+  those must log the error type and message.
+- When a new path replaces an old one, delete the old one entirely (functions, switches, scripts and
+  tests that existed only for it). List the deletions and how you checked for callers. No
+  "just in case" branches.
+- Change only the items listed in the brief and their direct callers.
+- If the code contradicts the brief's premise (e.g. the "fallback" to delete is actually the main
+  path), stop and write it in the delivery. Do not decide on your own.
+- Architecture gate: changes to data models, storage formats, protocols or module boundaries
+  beyond what the plan states: stop and propose first.
+```
+
+Coding agents add defensive code by instinct; look for it specifically when reading the diff.
+Which checks look defensive but are there for correctness is project knowledge: keep a short note
+per stack (see [references/defensive-code.md](references/defensive-code.md)).
+
+## 7. Error-handling principles (the default stance; confirm with the user for a new project)
+
+1. **An error before the main result is produced fails the run, with the real cause.** No
+   "carry on without the missing piece". The only allowed degradation is one the design names,
+   and it warns loudly with the error type and message.
+2. **An error in background work after the main result is delivered leaves the result alone.**
+   Mark the background job failed and retryable, with the real cause. Do not roll back what was
+   delivered or resend the main request.
+3. **No implicit fallbacks**: not from local to remote, not from the new path to the old one.
+4. **Failing to write a log or diagnostic file does not stop the main flow**: print one line with
+   the cause and carry on.
+5. **Fixed error codes are fine, but always with the real cause attached.** Never print secrets,
+   auth headers or full request bodies.
+6. **Lower layers report errors truthfully**; callers decide using rules 1 and 2.
+7. **One writer per fact.** A human's non-standard manual edit is not something the program papers over.
+
+## 8. Launching
+
+Each executor has a launcher in `scripts/` (Python 3.9+, standard library only):
+
+```bash
+python <skill-dir>/scripts/run_codex.py  --task <brief.md> --mode read|write|full [options]
+python <skill-dir>/scripts/run_gemini.py --task <brief.md> --mode read|write|full [options]
+python <skill-dir>/scripts/run_claude.py --task <brief.md> --mode read|write|full [options]
+```
+
+- The brief goes to the CLI on stdin (`--task -` reads it from your stdin), so non-ASCII text never
+  travels as a command-line argument.
+- Outputs land next to the brief: `<brief>_last.md` (the executor's final reply; a read task's
+  answer is here), `<brief>_<executor>.log` and `<brief>_<executor>.err.log`.
+- The last lines printed are `<executor> exit=<code> ...`, `session=<id>`, and the output paths.
+- `--mode` is required: `read` (no edits), `write` (edits inside the work directory), `full` (no
+  sandbox, everything auto-approved). Boundaries beyond that live in the brief and are checked in
+  your review of `git status` and `git diff`.
+- Common options: `--workdir`, `--model`, `--resume <session>`, `--add-dir`, `--require-closed
+  <program>` (refuse to start while, say, an IDE holds the build output), `--dry-run`; anything after
+  `--` goes to the CLI unchanged.
+
+Run launchers in the background with a generous timeout, then wait for the completion notice. Do
+not poll the log or sleep in a loop; look once if the user asks how it is going. Give the
+background job a description that names the executor and the task, so a list of running jobs reads
+at a glance.
+
+Before launching: note `git status` (so you can tell this task's changes from others'), and ask the
+user to close programs that lock files the executor must rebuild.
+
+## 9. Acceptance, correction, sending back
+
+**Accept only what you re-ran.**
+
+- Re-run the build and the relevant tests yourself; compare failures before and after. The numbers
+  in a delivery note are the executor's claim.
+- Read the diff: changes outside scope, new defensive code, deletions that are not really gone,
+  edits inside red-line areas.
+- Compare `git status -uall` with the pre-launch state and commit only this task's files; someone
+  else may be writing in the same repository.
+- For screenshots and generated artifacts, look at them yourself.
+
+**Correct or send back.**
+
+- A small, clear miss: resume the same session (`--resume`) with a short correction: the evidence
+  (diff hunk, failing test, output line), exactly one instruction, and the invariants restated.
+- A larger miss: write a round-2 brief that lists each problem and quotes the delivery's own words.
+- When the executor drifts (scope creep, gamed tests, fix-forward spirals, premature "done"), follow
+  [references/drift.md](references/drift.md).
+
+## 10. Tests and trial runs leave no trace
+
+- Tests and trial runs never touch the user's real data, real running instances or real desktop:
+  windows stay hidden or off-screen, errors do not pop dialogs, processes started for a test are
+  stopped by the test, and only by their own recorded process ids.
+- Anything that would otherwise write into the user's real environment (session history, app
+  state, config) gets a temporary home or config directory. Copy in only the credential file it
+  needs, and delete the copy afterwards.
+- A change that alters how an AI behaves (a prompt, a tool, a workflow) gets one real run with a
+  real model in such an isolated environment after the automated tests. Report the model used,
+  what the AI actually did, and where it differed from what you expected.
+
+## 11. Setting up a new project
+
+1. The project's AGENTS.md (or equivalent) states build and test commands, red lines, read-only
+   areas and environment notes. Fill the gaps with the user first; briefs then cite it instead of
+   repeating it.
+2. Create the ignored task folder.
+3. Agree on which programs must be closed before a build.
+4. Confirm the error-handling principles with the user and record them in the project.
+5. Smoke test each executor you will use: a read-only task such as "list the files in this folder".
+   Check that non-ASCII text survives, that the completion notice arrives, that `_last.md` exists and
+   that the working tree is unchanged.

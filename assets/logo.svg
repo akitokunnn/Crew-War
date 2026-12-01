@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+<title>agent-war-room logo</title>
+<desc>A round table seen from above: one lead seat at the centre linked to three seats around it, with a check mark.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6fe0"/><stop offset="1" stop-color="#7a4fd6"/></linearGradient></defs>
+<rect x="4" y="4" width="112" height="112" rx="28" fill="url(#g)"/>
+<circle cx="60" cy="62" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9">
+<line x1="60" y1="62" x2="60" y2="28"/><line x1="60" y1="62" x2="30.6" y2="79"/><line x1="60" y1="62" x2="89.4" y2="79"/>
+</g>
+<circle cx="60" cy="28" r="9" fill="#ffffff"/><circle cx="30.6" cy="79" r="9" fill="#ffffff"/><circle cx="89.4" cy="79" r="9" fill="#ffffff"/>
+<circle cx="60" cy="62" r="13" fill="#ffffff"/>
+<path d="M53.5 62.5 l4.5 4.5 l8.5 -9" fill="none" stroke="#5a5fdc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

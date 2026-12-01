@@ -1,0 +1,64 @@
+# Executor: Codex
+
+What is specific to Codex. The general flow is in [../SKILL.md](../SKILL.md).
+
+## Install and sign in
+
+Install the Codex CLI and sign in once with `codex login` (or configure it as its own docs
+describe). The launcher uses whatever account and `~/.codex/config.toml` the CLI already has.
+Desktop apps sometimes bundle their own copy of the CLI; the launcher uses the one on `PATH`, which
+may be older. If the log mentions unknown model metadata, update the CLI (not while a run is going,
+since some systems lock the executable).
+
+## Good at
+
+Following a precise brief for a long time: wide read-only surveys with `file:line` evidence,
+mechanical edits across many files, running long build and test cycles, writing delivery notes.
+It tends to have generous usage limits, which makes it the natural home for quota-hungry work.
+
+## Command
+
+```bash
+python <skill-dir>/scripts/run_codex.py --task <brief.md> --mode read|write|full \
+    [--workdir <repo>] [--model <model>] [--effort low|medium|high] [--resume <session>] \
+    [--add-dir <dir>] [--search] [--fast] [--require-closed <program>] [-- <extra codex args>]
+```
+
+It runs `codex exec --json -o <brief>_last.md ... -` with the brief on stdin.
+
+| Launcher option | Codex setting |
+|---|---|
+| `--mode read / write / full` | `sandbox_mode` = `read-only` / `workspace-write` / `danger-full-access` |
+| `--effort` | `model_reasoning_effort` |
+| `--search` | live web search; ask for a source link and date with every finding |
+| `--fast` | the priority service tier. Without it the launcher pins the normal tier, so a config default cannot make every background run the expensive one |
+
+`--skip-git-repo-check` is always passed because the launcher already requires an explicit
+`--workdir` or a brief inside a git repository.
+
+## Sandbox notes
+
+- `read` cannot write files. Tell the executor to put its whole answer in its final reply; you read
+  it from `_last.md`.
+- On some systems (notably Windows, depending on how Codex's sandbox is set up) the `read-only` and
+  `workspace-write` sandboxes block shell commands entirely, or run them as a different account so
+  Git reports "dubious ownership" and browsers fail to start. If a read task comes back saying its
+  commands were blocked, run it with `--mode full` and state "read-only" in the brief; your review
+  of `git status` is the guard.
+- Writing outside the work directory under `write` needs `--add-dir`.
+
+## Sessions
+
+The launcher prints `session=<id>` (the Codex thread id). `--resume <id>` continues that thread with
+a new brief, which is how small corrections should go (see `../SKILL.md` section 9). Directories and
+sandbox are inherited from the original run when resuming.
+
+## Keeping trial runs out of the real environment
+
+Codex records sessions under `CODEX_HOME` (default `~/.codex`), and desktop apps may list them. For
+test or trial runs, point `CODEX_HOME` at a temporary folder that contains only a copy of
+`auth.json`, and delete the folder afterwards.
+
+If your Codex install has computer-use or browser plugins enabled, consider disabling them for
+background runs (via `-- -c ...` overrides), so an unattended executor never drives the user's
+desktop.

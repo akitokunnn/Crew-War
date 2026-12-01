@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# Outputs the launchers write next to a brief
+*_last.md
+*_codex.log
+*_codex.err.log
+*_gemini.log
+*_gemini.err.log
+*_claude.log
+*_claude.err.log

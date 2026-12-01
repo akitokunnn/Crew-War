@@ -1,0 +1,81 @@
+# Document skeletons
+
+Where these files live is up to the project. A common layout: the compass in `docs/`, everything for
+one batch in a git-ignored folder such as `<tasks>/<batch>/`.
+
+## Project compass (`docs/compass.md`, owned by the user)
+
+```markdown
+# <Project>: compass
+
+## What it is and who it is for
+## What "good" means here
+## Long-term constraints
+## How code is written here
+(error-handling stance, testing conventions, what never to touch)
+```
+
+## Core document (top of the plan, one per batch)
+
+```markdown
+## Core document
+
+### What we are making
+> <the user's words, quoted>
+
+### Good enough means
+### Real usage and constraints for this batch
+### How you will see it at the end
+### Decided by you / not wanted
+```
+
+## The user's words (`<tasks>/<batch>/users-words.md`)
+
+```markdown
+| When | What the user said |
+|---|---|
+| <date time> | "<verbatim>" |
+```
+
+Append only. Never edit, summarize or translate an earlier line. Leave out "ok", "continue" and
+similar.
+
+## Board (`<tasks>/<batch>/board.md`)
+
+```markdown
+| # | From | To | What |
+|---|---|---|---|
+| 1 | <block> | <block> | <a cross-block need, decision or interface change> |
+```
+
+Append only, numbered. Only cross-block matters go here. Refer to entries by number ("see board #12").
+
+## Progress log (`<tasks>/<batch>/progress.md`)
+
+```markdown
+| When | Block | Done | Next |
+|---|---|---|---|
+```
+
+One line per step, append only. It is what the watchdog's "last change" points to, and the raw
+material for the report.
+
+## Plan (`<tasks>/<batch>/plan.md`)
+
+1. Core document
+2. Usage paths (where you click -> what you see -> what the AI does -> how you know it is finished)
+3. Milestones and interfaces between modules
+4. Work split (who owns which files)
+5. What the AI decided for you
+6. Acceptance checks
+
+Critique once, then rewrite in place.
+
+## Leader brief
+
+- Paths to the compass, the core document and the relevant module documents
+- This block's usage paths and share of the work
+- Where to change things; which files are not yours
+- Dependencies on other blocks; where the board is
+- Whom to report to, and when (done / need a decision / cannot fix)
+- Its reviewer setup and round limit

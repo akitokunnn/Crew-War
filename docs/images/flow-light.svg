@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>How the war room works</title><desc>The user talks to the lead at the start and at the end. The lead starts leaders, one per block, plus a test line. Leaders brief executors (Codex, Gemini CLI, Claude Code) and re-run their results, because an executor's report is a claim. A reviewer checks every block with a round limit; a watchdog wakes the lead when nothing moves.</desc>
+<defs><marker id="a-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker><marker id="a-user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker><marker id="a-lead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker><marker id="a-leader" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker><marker id="a-exe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a6700"/></marker><marker id="a-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker><marker id="a-dog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bc4c00"/></marker></defs>
+<rect x="30" y="40" width="200" height="120" rx="12" fill="#8250df19" stroke="#8250df" stroke-width="1.6"/>
+<text x="130.0" y="83.0" text-anchor="middle" font-size="19" font-weight="700" fill="#8250df">You</text>
+<text x="130.0" y="105.0" text-anchor="middle" font-size="15.5" fill="#1f2328">Say what you want</text>
+<text x="130.0" y="127.0" text-anchor="middle" font-size="15.5" fill="#1f2328">Agree on the core doc</text>
+<rect x="30" y="480" width="200" height="120" rx="12" fill="#8250df19" stroke="#8250df" stroke-width="1.6"/>
+<text x="130.0" y="523.0" text-anchor="middle" font-size="19" font-weight="700" fill="#8250df">You</text>
+<text x="130.0" y="545.0" text-anchor="middle" font-size="15.5" fill="#1f2328">Try 3–5 things</text>
+<text x="130.0" y="567.0" text-anchor="middle" font-size="15.5" fill="#1f2328">Approve the report</text>
+<path d="M130,160 L130,480" fill="none" stroke="#8250df" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="57.8" y="291" width="144.4" height="23" rx="4" fill="#ffffff"/>
+<text x="130" y="306" text-anchor="middle" font-size="15" font-weight="600" fill="#8250df">quiet in between</text>
+<rect x="42.67999999999999" y="316" width="174.64000000000001" height="22" rx="4" fill="#ffffff"/>
+<text x="130" y="330" text-anchor="middle" font-size="14" font-weight="400" fill="#59636e">asked only in 5 cases</text>
+<rect x="300" y="40" width="540" height="120" rx="12" fill="#0969da19" stroke="#0969da" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="570.0" y="72.0" text-anchor="middle" font-size="19" font-weight="700" fill="#0969da">Every agent starts with</text>
+<text x="570.0" y="94.0" text-anchor="middle" font-size="15.5" fill="#1f2328">compass · core document · module docs</text>
+<text x="570.0" y="116.0" text-anchor="middle" font-size="15.5" fill="#1f2328">board: cross-block, numbered, append-only</text>
+<text x="570.0" y="138.0" text-anchor="middle" font-size="15.5" fill="#1f2328">your words: logged verbatim, never edited</text>
+<rect x="300" y="250" width="220" height="140" rx="12" fill="#0969da19" stroke="#0969da" stroke-width="1.6"/>
+<text x="410.0" y="292.0" text-anchor="middle" font-size="19" font-weight="700" fill="#0969da">Lead</text>
+<text x="410.0" y="314.0" text-anchor="middle" font-size="15.5" fill="#1f2328">aligns with you</text>
+<text x="410.0" y="336.0" text-anchor="middle" font-size="15.5" fill="#1f2328">writes the core doc</text>
+<text x="410.0" y="358.0" text-anchor="middle" font-size="15.5" fill="#1f2328">starts leaders · reports</text>
+<path d="M230,100 C268,100 262,300 298,300" fill="none" stroke="#8250df" stroke-width="1.6" marker-end="url(#a-user)"/>
+<rect x="237.4" y="182" width="49.2" height="22" rx="4" fill="#ffffff"/>
+<text x="262" y="196" text-anchor="middle" font-size="14" font-weight="600" fill="#8250df">start</text>
+<path d="M300,350 C262,350 268,540 232,540" fill="none" stroke="#8250df" stroke-width="1.6" marker-end="url(#a-user)"/>
+<rect x="233.48" y="438" width="57.040000000000006" height="22" rx="4" fill="#ffffff"/>
+<text x="262" y="452" text-anchor="middle" font-size="14" font-weight="600" fill="#8250df">report</text>
+<path d="M520,320 L556,320" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<path d="M556,235 L556,455" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="600" y="190" width="240" height="90" rx="12" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="720.0" y="229.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1a7f37">Leader · block A</text>
+<text x="720.0" y="251.0" text-anchor="middle" font-size="15.5" fill="#1f2328">briefs · re-runs · commits</text>
+<path d="M556,235 L598,235" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<rect x="600" y="300" width="240" height="90" rx="12" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="720.0" y="339.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1a7f37">Leader · block B</text>
+<text x="720.0" y="361.0" text-anchor="middle" font-size="15.5" fill="#1f2328">briefs · re-runs · commits</text>
+<path d="M556,345 L598,345" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<rect x="600" y="410" width="240" height="90" rx="12" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="720.0" y="449.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1a7f37">Test line</text>
+<text x="720.0" y="471.0" text-anchor="middle" font-size="15.5" fill="#1f2328">end-to-end from usage paths</text>
+<path d="M556,455 L598,455" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<rect x="930" y="190" width="240" height="90" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="1050.0" y="229.0" text-anchor="middle" font-size="19" font-weight="700" fill="#9a6700">Codex</text>
+<text x="1050.0" y="251.0" text-anchor="middle" font-size="15.5" fill="#1f2328">long, rigid work</text>
+<path d="M840,223 L928,223" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<path d="M930,247 L842,247" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#a-line)"/>
+<rect x="930" y="300" width="240" height="90" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="1050.0" y="339.0" text-anchor="middle" font-size="19" font-weight="700" fill="#9a6700">Gemini CLI</text>
+<text x="1050.0" y="361.0" text-anchor="middle" font-size="15.5" fill="#1f2328">screenshots, visual review</text>
+<path d="M840,333 L928,333" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<path d="M930,357 L842,357" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#a-line)"/>
+<rect x="930" y="410" width="240" height="90" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="1050.0" y="449.0" text-anchor="middle" font-size="19" font-weight="700" fill="#9a6700">Claude Code</text>
+<text x="1050.0" y="471.0" text-anchor="middle" font-size="15.5" fill="#1f2328">judgment, reviews</text>
+<path d="M840,443 L928,443" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
+<path d="M930,467 L842,467" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#a-line)"/>
+<text x="885" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#59636e">brief</text>
+<text x="885" y="268" text-anchor="middle" font-size="14" font-weight="400" fill="#59636e">report</text>
+<rect x="600" y="530" width="240" height="80" rx="12" fill="#cf222e19" stroke="#cf222e" stroke-width="1.6"/>
+<text x="720.0" y="564.0" text-anchor="middle" font-size="19" font-weight="700" fill="#cf222e">Reviewer</text>
+<text x="720.0" y="586.0" text-anchor="middle" font-size="15.5" fill="#1f2328">real problems · round limit</text>
+<path d="M720,528 L720,502" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#a-rev)"/>
+<rect x="300" y="530" width="220" height="80" rx="12" fill="#bc4c0019" stroke="#bc4c00" stroke-width="1.6"/>
+<text x="410.0" y="564.0" text-anchor="middle" font-size="19" font-weight="700" fill="#bc4c00">Watchdog</text>
+<text x="410.0" y="586.0" text-anchor="middle" font-size="15.5" fill="#1f2328">wakes the lead on a stall</text>
+<path d="M410,528 L410,392" fill="none" stroke="#bc4c00" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#a-dog)"/>
+<rect x="930" y="530" width="240" height="80" rx="12" fill="none" stroke="#59636e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="1050.0" y="564.0" text-anchor="middle" font-size="19" font-weight="700" fill="#59636e">A report is a claim</text>
+<text x="1050.0" y="586.0" text-anchor="middle" font-size="15.5" fill="#1f2328">leaders re-run tests, read diffs</text>
+</svg>
