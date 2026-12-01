@@ -47,7 +47,7 @@
 <text x="930" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#bc8cff">merge</text>
 <path d="M172,408 L1168,408" fill="none" stroke="#8b949e" stroke-width="1.6" marker-end="url(#a-line)"/>
 <text x="172" y="432" text-anchor="start" font-size="14" font-weight="400" fill="#b1bac4">start</text>
-<text x="1168" y="432" text-anchor="end" font-size="14" font-weight="400" fill="#b1bac4">time →</text>
+<text x="1168" y="432" text-anchor="end" font-size="14" font-weight="400" fill="#b1bac4">about 17 hours →</text>
 <rect x="278.91999999999996" y="457" width="13" height="13" rx="3" fill="#4493f83d" stroke="#4493f8"/>
 <text x="297.91999999999996" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#b1bac4">foundation</text>
 <rect x="403.31999999999994" y="457" width="13" height="13" rx="3" fill="#3fb9503d" stroke="#3fb950"/>

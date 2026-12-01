@@ -154,8 +154,8 @@ end to end** yet; reports are welcome.
 
 ## Case study
 
-One real run: five batches in parallel over a day and a half, with lessons that became the
-principles in these skills: [docs/case-study.md](docs/case-study.md).
+One real run: five batches and about 30 blocks in parallel for about 17 hours, 14 AI leaders, about
+250 executor runs, and the lessons that became the principles in these skills: [docs/case-study.md](docs/case-study.md).
 
 <p align="center">
   <a href="docs/case-study.md">

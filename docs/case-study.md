@@ -1,34 +1,57 @@
-# Case study: five batches in parallel, a day and a half
+# Case study: five batches in parallel, about 17 hours
 
 This is one real run of the war-room flow, written up after the fact. The product was a desktop and
-web application for coordinating several AI agents. The work was a planned release: five batches of
-changes across the backend, the web front end and the desktop shell, run in parallel by AI agents
-with the user present at the start and at the end.
+web application for coordinating several AI agents. The work was one large iteration: five batches
+of changes across the backend, the web front end and the desktop shell, run in parallel by AI agents.
+The user aligned with the lead at the start (23 points were agreed) and came back at the end.
 
 The skills in this repository state principles only. This page is where the incidents live: what
 went wrong, what we changed, and which principle each lesson became.
 
-> Numbers marked `{{TBD}}` will be filled in from the batch records once the batch is closed.
+All numbers come from the git history, test logs and the batch's own records. Where a count could
+not be exact it says "about" and explains how it was counted.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/timeline-dark.svg">
-  <img src="images/timeline-light.svg" alt="Timeline: batch A lays a green baseline and frozen interfaces, then five blocks build in parallel; batches A+, B, C and D start later and overlap; every batch merges the mainline back in for a second review round; one integration leader merges all of them, runs the full suite, real-AI runs and a walkthrough, then an independent final review." width="100%">
+  <img src="images/timeline-light.svg" alt="Timeline over about 17 hours: batch A lays a green baseline and frozen interfaces, then its blocks build in parallel; batches B, C, D and A+ start later and overlap; every batch merges the mainline back in for a second review round; one integration leader merges all of them, runs the full suite, real-AI runs and a walkthrough, then an independent final review." width="100%">
 </picture>
+
+In the timeline, **A** is the vertical-slice batch that also laid the foundation, **A+** a small
+preferences batch, **B** a large feature batch, **C** a canvas batch and **D** a wrap-up batch.
 
 ## The shape of the run
 
 | Measure | Value |
 |---|---|
-| Wall-clock time | {{TBD}} hours, start to final review |
-| Batches | 5 (one foundation batch, four that branched from it) |
-| Leaders | {{TBD}} block leaders, 1 test-line leader, 1 integration leader |
-| Executor runs dispatched | {{TBD}} (surveys, builds, fixes, screenshots, real-AI trials) |
-| Reviewer rounds per block | {{TBD}} median, {{TBD}} maximum |
-| Final review rounds | {{TBD}} |
-| Board entries | {{TBD}} |
-| Tests at the end | {{TBD}} backend, {{TBD}} web, {{TBD}} desktop, plus {{TBD}} end-to-end |
-| Merge conflicts at integration | {{TBD}} files |
-| Times the user was asked to decide mid-run | {{TBD}} |
+| Wall-clock time | About 17 hours, from the first build brief to all batches merged into the user's trial branch. Alignment before that and a benchmark still to run are not included |
+| Batches and blocks | 5 batches, about 30 blocks (A: foundation phase + 5 blocks + a benchmark-prep block + a test line; A+: 2; B: interface stubs + 5 blocks + a test line; C: 7; D: 6 + a full walkthrough), then one integration |
+| People | 1 user, at the start and the end. Everyone else was an AI |
+| Lead | 1 main session: talks to the user, starts leaders, reads results, does no long tasks |
+| Leaders | 14, one per block or batch (including one per test line, one for the integration and one for a side chore in another repository) |
+| Narrator | 1, collecting evidence from the start and writing the report at the end |
+| Executor runs | At least 242, about 250 (mostly Codex: builds, tests, screenshots, real-model trials). Counted from the dispatch logs that still exist; re-dispatching the same brief overwrites its log, so the real number is higher. Per batch: A about 114 (19 for its integration, 18 for its test line), A+ 17, B 38, C 27, D 37, final integration 9 |
+| Visual reviews | About 10, by a model from another vendor (counted from the saved review texts) |
+| Reviewer rounds before a block passed | Mostly 2 to 3; 5 for the frozen interface stubs; 1 to 2 more after each batch's second round |
+| Final review | Batch A: 3 rounds, none passed; under the "at most 3 rounds" rule the remaining issues went into the report and it merged anyway. Integration: 2 rounds; round 1 found 4 must-fix problems, round 2 passed |
+| Merge conflicts | About 64 (units differ: some were counted per conflict, some per file). The integration merged four batches in turn with 0, 1, 18 and 16 conflicts; batch B's internal merge had 24 conflicting files |
+| Problems visible only after merging | 3, fixed at integration (see below) |
+| Times the user stepped in mid-run | 3, each to stop something that crossed a red line (lessons 2 to 4) |
+| Output | 164 commits merged (115 of them not merge commits), 605 files, +52,140 / −27,122 lines |
+
+### Tests, before and after
+
+| Suite | Before | After |
+|---|---:|---:|
+| Backend unit tests | 3,163 (12 failing) | 3,369 (0 failing, 10 skipped) |
+| Web unit tests | 517 (8 failing) | 597 (0 failing) |
+| Desktop unit tests | 268 (0 failing, 1 skipped) | 273 (0 failing, 1 skipped) |
+| Smoke suites | 35 (then aborted) + 49 | 64 + 49 |
+| Batch A end-to-end acceptance (written from the requirements first, then fixed until green) | 8 / 93 passing when written | 93 / 93, plus 15 external checks |
+| Batch B end-to-end | — | 39 backend + 9 UI |
+
+Every block that changed how an AI behaves also got a real run with a mid-sized model in an isolated
+environment. Batch B's full-path trial took both agent CLIs from opening a room to "report waiting for
+the user's approval".
 
 ### How it was organized
 
@@ -42,9 +65,9 @@ went wrong, what we changed, and which principle each lesson became.
    boundaries, and acceptance checks. Another agent critiqued the plan once; the plan was rewritten
    in place.
 2. **Foundation first.** The first batch did two things before any feature work: it made the test
-   suite fully green, and it froze the interfaces between modules as stub code that every block
-   could build against. Both passed an independent reviewer. Every block then started from that one
-   commit.
+   suite fully green, and it froze eight interface agreements between modules as stub code that every
+   block could build against. Both passed an independent reviewer. Every block then started from that
+   one commit.
 3. **Parallel blocks.** Each block had its own leader, its own git worktree and branch, and its own
    files. Leaders surveyed with executors, spot-checked the surveys, wrote build briefs, re-ran the
    tests themselves and sent work back when the numbers did not hold. A separate test line wrote
@@ -54,7 +77,8 @@ went wrong, what we changed, and which principle each lesson became.
    were already current.
 5. **Integration.** One integration leader merged the batches in a fixed order, ran the full suites,
    ran real-AI end-to-end paths with two different agent CLIs, had an executor walk through the whole
-   product taking screenshots, and passed it all to an independent final reviewer.
+   product taking screenshots, and passed it all to an independent final reviewer. Its first round
+   found 4 must-fix problems; the second round passed.
 
 ### How merge conflicts were handled
 
@@ -65,8 +89,17 @@ went wrong, what we changed, and which principle each lesson became.
 - **The merge rule** was the same everywhere: keep what each side added; where the same spot had an
   old and a new way of doing something, keep the new one. Every merge was followed by the relevant
   tests, and conflicts the rule could not settle went to the leader, not the executor.
-- Integration merged batches in the order with the fewest expected conflicts. {{TBD}} conflicting
-  files needed a judgement call; the rest followed the rule.
+- The integration merged the four batches one at a time (0, 1, 18 and 16 conflicts), running the
+  tests after each merge before taking the next one.
+
+### What only showed up after merging
+
+Each batch passed its own reviewer and its own tests, and still three problems appeared only once the
+batches were merged. In one case, a batch had tightened where AI executions may be started (only
+inside a task), and the other batch's two new AI roles, which started outside a task, could no
+longer start at all. Neither batch was wrong on its own terms; the conflict existed only in the
+combination. This is the reason the flow ends with a full integration, the full test suites and an
+independent final review of the whole product, not just a sum of block-level passes.
 
 ## Lessons, and the principle each one became
 
@@ -74,7 +107,7 @@ went wrong, what we changed, and which principle each lesson became.
 
 The test line's reviewer kept failing the end-to-end suite round after round. Early rounds found
 real gaps. Later rounds were mostly about adversarial forgery: "a malicious agent could fake this
-evidence file". Each fix invited a cleverer counter-example, and the test line spent {{TBD}} rounds
+evidence file". Each fix invited a cleverer counter-example, and the test line spent six rounds
 on it while the product blocks waited for a stable suite.
 
 The lead stopped it: fix contract mismatches, false rejections and anything a real run would hit;
@@ -109,7 +142,7 @@ everything closed afterwards. (dispatch, section 10; war-room build rules)
 ### 4. Trial runs wrote into the user's real session history
 
 Real-AI trials ran in an isolated application home, but the agent CLI they launched still wrote its
-own session files into the user's real configuration folder. {{TBD}} test sessions ended up in the
+own session files into the user's real configuration folder. 145 test sessions ended up in the
 user's history before anyone noticed.
 
 The fix was to give each trial its own temporary config directory holding only a copy of the
@@ -133,6 +166,7 @@ Choose trial models that match real use. (war-room, sections 1 and 8)
 ## What the user saw
 
 At the start: a round of questions, the core document's short version, and an approval.
-In between: {{TBD}} questions, each one in the five cases that need the user.
+In between: three interventions, each one by the user to stop something that crossed a red line;
+each became a red line in the rules on the spot.
 At the end: a report built for this release, with the conclusion on the first screen, what the AI
 decided on the user's behalf, a few things to try by hand, and where the code is.

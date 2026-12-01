@@ -47,7 +47,7 @@
 <text x="930" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#8250df">合并</text>
 <path d="M172,408 L1168,408" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a-line)"/>
 <text x="172" y="432" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">开始</text>
-<text x="1168" y="432" text-anchor="end" font-size="14" font-weight="400" fill="#59636e">时间 →</text>
+<text x="1168" y="432" text-anchor="end" font-size="14" font-weight="400" fill="#59636e">约 17 小时 →</text>
 <rect x="428.15999999999997" y="457" width="13" height="13" rx="3" fill="#0969da2d" stroke="#0969da"/>
 <text x="447.15999999999997" y="468" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">打底</text>
 <rect x="502.15999999999997" y="457" width="13" height="13" rx="3" fill="#1a7f372d" stroke="#1a7f37"/>
