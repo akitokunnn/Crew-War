@@ -129,10 +129,20 @@ cp -r ~/agent-war-room/skills/war-room ~/agent-war-room/skills/dispatch ~/.agent
 | Claude Code | [`run_claude.py`](skills/dispatch/scripts/run_claude.py) | 要判断力的活、带一块、独立审查 | [claude-code.md](skills/dispatch/references/claude-code.md) |
 
 ```bash
-python3 run_<执行方>.py --task <任务书.md> --mode read|write|full \
-    [--workdir 目录] [--model 模型] [--effort 强度] [--resume 会话] [--add-dir 目录] \
+python3 run_<执行方>.py --task <任务书.md> [--mode read|write|full] \
+    [--workdir 目录] [--model 模型] [--resume 会话] [--add-dir 目录] \
     [--require-closed 程序] [--keep-env 变量名] [--dry-run] [-- 其他 CLI 参数]
 ```
+
+`--mode` 默认 `full`，以完全权限运行。要限制权限，请显式指定 `--mode read` 或 `--mode write`。
+省略 `--workdir` 时，执行方从调用方的当前目录启动。
+
+Codex 默认禁用电脑操作和浏览器插件，以及 `node_repl` MCP 服务。传 `--allow-computer-use` 可沿用已有配置。
+如果 Codex 写完最终回复后仍在运行，启动器等待 `--exit-grace SECONDS`（默认 `60` 秒），到期后停止本次运行的进程树，
+打印警告并以退出码 `0` 返回。
+
+首次使用可运行 `python3 <技能目录>/scripts/detect.py [--json]`，查看 `PATH` 上的执行方及其版本，并检查 Codex 当前登录状态。
+[执行方探测脚本](skills/dispatch/scripts/detect.py)
 
 从 Claude Code 会话里启动时，Claude Code 的启动脚本会清掉父会话导出的 `ANTHROPIC_*`、
 `CLAUDE_CODE_*` 环境变量，让子会话走它自己的登录。确实要保留的用 `--keep-env 变量名`。
@@ -172,7 +182,7 @@ skills/
     references/drift.md         发现和纠正执行方偏航
     references/templates.md     读取任务书、施工任务书、交付、方案、纠偏
     references/defensive-code.md  盘点和清理防御性代码
-    scripts/run_codex.py、run_gemini.py、run_claude.py、_runner.py
+    scripts/run_codex.py、run_gemini.py、run_claude.py、detect.py、_runner.py
 docs/case-study.md              一次真实批次和教训
 examples/                       冒烟任务书；一个虚构小作战室的文档
 tests/                          启动脚本测试、内容检查、真客户端检查用的提示词

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hand a brief to the Gemini CLI (`gemini -p`) non-interactively.
 
-    python run_gemini.py --task <brief.md> --mode read|write|full [--model M] [--resume ID]
+    python run_gemini.py --task <brief.md> [--mode read|write|full] [--model M] [--resume ID]
 
 Uses whatever account you signed in with in the Gemini CLI. Outputs next to the brief:
 <brief>_last.md, <brief>_gemini.log (JSON result), <brief>_gemini.err.log.

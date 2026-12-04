@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers who gets which job, how to write the brief, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it"; or when you need a wide read of code or logs and only want the conclusion.
+description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers who gets which job, how to write the brief, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it" (in Chinese: 派活、任务书、交给 Codex / Gemini); or when you need a wide read of code or logs and only want the conclusion.
 ---
 
 # Dispatch: one dispatcher, several executors
@@ -14,6 +14,34 @@ Where they disagree with this skill about confirmations, commits, pushes or sign
 
 Executor specifics (commands, login, sandbox, sessions) live in `references/<executor>.md`.
 Brief and delivery templates are in [references/templates.md](references/templates.md).
+
+## 0. First use on this computer
+
+Your settings for this skill live in `~/.agent-war-room/dispatch.md`. Read it before every dispatch.
+If it does not exist, set it up before the first launch:
+
+1. Run `python <skill-dir>/scripts/detect.py` and show the user, in a few lines, which executor CLIs
+   are installed, their versions, and what is known about their sign-in.
+2. Ask the user to confirm, in one message, each question with your suggested answer:
+   - **Executors**: which of the detected CLIs to use, and whether each is signed in. A CLI that is
+     missing or signed out is left out until the user installs it or signs in themselves.
+   - **Models**: for each kind of job (long rigid work, hard or creative work, visual review) which
+     executor, model and reasoning effort to use by default, and whether premium or "fast" service
+     tiers may ever be used.
+   - **Red lines**: what executors must never touch on this computer: real data folders, running
+     instances, accounts, programs to close before a build.
+3. Write the answers to `~/.agent-war-room/dispatch.md` as short Markdown sections (Executors,
+   Models, Red lines, Defaults), then tell the user where the file is and that they can edit it or
+   ask you to change it.
+
+The defaults, written into the file's Defaults section as two lines: executors run with full
+permissions (`--mode full`), and they work in the same directory as you, the dispatching agent.
+Boundaries go into each brief (a read-only task says "read-only" there) and are checked in your
+review of `git status` and `git diff`. Pass `--mode read` or `write` only when the user or the
+project asks for a sandbox; on some systems those sandboxes block shell commands altogether.
+
+The user's and the project's rules still come first; the settings file only fills in what they do
+not say. Ask again only when the file is missing or the user wants to change it.
 
 ## 1. Roles
 
@@ -40,8 +68,8 @@ Pick by the work, not by habit, and say which you picked and why.
   read an executor's raw output; they get your short summary.
 - Do not switch on premium or "fast" service tiers unless the user asked. Background work
   multiplies cost quietly.
-- Do not pin a model or effort level in a project's long-lived rules. Choose per task by difficulty;
-  when unsure, ask.
+- Start from the models in the user's settings file (section 0). Do not pin a model or effort level
+  in a project's long-lived rules; choose per task by difficulty, and when unsure, ask.
 
 ## 3. Reading: what you read and what you delegate
 
@@ -146,9 +174,9 @@ per stack (see [references/defensive-code.md](references/defensive-code.md)).
 Each executor has a launcher in `scripts/` (Python 3.9+, standard library only):
 
 ```bash
-python <skill-dir>/scripts/run_codex.py  --task <brief.md> --mode read|write|full [options]
-python <skill-dir>/scripts/run_gemini.py --task <brief.md> --mode read|write|full [options]
-python <skill-dir>/scripts/run_claude.py --task <brief.md> --mode read|write|full [options]
+python <skill-dir>/scripts/run_codex.py  --task <brief.md> [--mode read|write|full] [options]
+python <skill-dir>/scripts/run_gemini.py --task <brief.md> [--mode read|write|full] [options]
+python <skill-dir>/scripts/run_claude.py --task <brief.md> [--mode read|write|full] [options]
 ```
 
 - The brief goes to the CLI on stdin (`--task -` reads it from your stdin), so non-ASCII text never
@@ -156,14 +184,17 @@ python <skill-dir>/scripts/run_claude.py --task <brief.md> --mode read|write|ful
 - Outputs land next to the brief: `<brief>_last.md` (the executor's final reply; a read task's
   answer is here), `<brief>_<executor>.log` and `<brief>_<executor>.err.log`.
 - The last lines printed are `<executor> exit=<code> ...`, `session=<id>`, and the output paths.
-- `--mode` is required: `read` (no edits), `write` (edits inside the work directory), `full` (no
-  sandbox, everything auto-approved). Boundaries beyond that live in the brief and are checked in
-  your review of `git status` and `git diff`.
+- `--mode` defaults to `full` (no sandbox, everything auto-approved); `read` (no edits) and `write`
+  (edits inside the work directory) are there when a task needs them. Boundaries beyond that live in
+  the brief and are checked in your review of `git status` and `git diff`.
+- The executor works in your current directory unless you pass `--workdir`; launch from the
+  directory (or worktree) you are working in.
 - Common options: `--workdir`, `--model`, `--resume <session>`, `--add-dir`, `--require-closed
   <program>` (refuse to start while, say, an IDE holds the build output), `--dry-run`; anything after
   `--` goes to the CLI unchanged.
 
-Run launchers in the background with a generous timeout, then wait for the completion notice. Do
+Run launchers as background shell jobs with a generous timeout, then wait for the completion
+notice. Do
 not poll the log or sleep in a loop; look once if the user asks how it is going. If your client has
 no background completion notice, run the launcher in the foreground with a long timeout, or check
 once per turn whether it is still running (the war-room watchdog's `--once` mode does this). Give the
@@ -187,7 +218,8 @@ user to close programs that lock files the executor must rebuild.
 
 **Correct or send back.**
 
-- A small, clear miss: resume the same session (`--resume`) with a short correction: the evidence
+- A small, clear miss: resume the same session (`--resume`; Codex needs `--keep-session` on the
+  first run) with a short correction: the evidence
   (diff hunk, failing test, output line), exactly one instruction, and the invariants restated.
 - A larger miss: write a round-2 brief that lists each problem and quotes the delivery's own words.
 - When the executor drifts (scope creep, gamed tests, fix-forward spirals, premature "done"), follow

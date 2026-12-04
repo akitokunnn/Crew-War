@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hand a brief to Claude Code (`claude -p`) non-interactively.
 
-    python run_claude.py --task <brief.md> --mode read|write|full [--model M] [--effort E] [--resume ID]
+    python run_claude.py --task <brief.md> [--mode read|write|full] [--model M] [--effort E] [--resume ID]
 
 When it is started from inside a Claude Code session, the launcher clears the ANTHROPIC_* and
 CLAUDE_CODE_* variables that session exported, so the child signs in with its own login instead of

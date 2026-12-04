@@ -18,14 +18,16 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import io
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence
+from typing import BinaryIO, Callable, Dict, List, Optional, Sequence
 
 MODES = ("read", "write", "full")
 
@@ -49,6 +51,7 @@ class Plan:
     # Reads the CLI's stdout: the final reply (when the CLI does not write it itself) and the session id.
     parse: Optional[Callable[[str], "Parsed"]] = None
     notes: List[str] = field(default_factory=list)
+    reply_written_by_cli: bool = False
 
 
 @dataclass
@@ -64,9 +67,10 @@ def build_parser(executor: str, description: str) -> argparse.ArgumentParser:
         epilog="Arguments after a bare `--` are passed to the CLI unchanged.",
     )
     p.add_argument("--task", required=True, help="brief file (UTF-8), or - to read it from stdin")
-    p.add_argument("--mode", required=True, choices=MODES,
-                   help="read: no file edits; write: edits inside the workdir; full: no sandbox, auto-approve everything")
-    p.add_argument("--workdir", help="directory the executor works in (default: git root of the brief's folder)")
+    p.add_argument("--mode", default="full", choices=MODES,
+                   help="read: no file edits; write: edits inside the workdir; full (default): unrestricted mode")
+    p.add_argument("--workdir", type=Path,
+                   help="directory the executor works in (default: current directory)")
     p.add_argument("--name", help="base name for outputs when --task is - (default: task-<timestamp>)")
     p.add_argument("--out-dir", help="where outputs go when --task is - (default: current directory)")
     p.add_argument("--model", help="model to use (default: the CLI's own default)")
@@ -97,17 +101,6 @@ def scrub_env(env: Dict[str, str], prefixes: Sequence[str], names: Sequence[str]
             continue
         out[k] = v
     return out
-
-
-def git_root(path: Path) -> Optional[Path]:
-    try:
-        r = subprocess.run(["git", "-C", str(path), "rev-parse", "--show-toplevel"],
-                           capture_output=True, text=True, check=False)
-    except FileNotFoundError:
-        return None
-    if r.returncode != 0 or not r.stdout.strip():
-        return None
-    return Path(r.stdout.strip())
 
 
 def running_programs(names: Sequence[str]) -> List[str]:
@@ -141,7 +134,6 @@ def find_bin(name: str, override: Optional[str]) -> str:
 class Task:
     text: bytes
     base: Path  # outputs are <base>_last.md etc.
-    folder: Path
 
 
 def load_task(args) -> Task:
@@ -158,28 +150,84 @@ def load_task(args) -> Task:
             raise InputError(f"brief not found: {path}")
         path = path.resolve()
         text = path.read_bytes()
-        folder = path.parent
-        base = folder / path.stem
+        base = path.parent / path.stem
     if not text.strip():
         raise InputError("the brief is empty")
-    return Task(text=text, base=base, folder=folder)
+    return Task(text=text, base=base)
 
 
-def resolve_workdir(args, task: Task) -> Path:
-    if args.workdir:
-        wd = Path(args.workdir).resolve()
-        if not wd.is_dir():
-            raise InputError(f"--workdir is not a directory: {wd}")
-        return wd
-    root = git_root(task.folder)
-    if root is None:
-        raise InputError(f"--workdir not given and the brief's folder is not inside a git repo: {task.folder}")
-    return root
+def stop_process_tree(proc: subprocess.Popen) -> None:
+    if os.name == "nt":
+        try:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)],
+                           capture_output=True, text=True, check=True)
+        except subprocess.CalledProcessError as e:
+            # The process may have exited between polling and taskkill.
+            if proc.poll() is None:
+                raise RuntimeError(f"taskkill failed for PID {proc.pid}: {e.stderr.strip()}") from e
+    else:
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                proc.poll()  # Reap the CLI so it does not keep an empty group visible.
+                os.killpg(proc.pid, 0)
+                time.sleep(0.1)
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            # The entire process group has already exited.
+            pass
+    proc.wait()
+
+
+def run_until_reply(executor: str, plan: Plan, task: Task, last: Path,
+                    out: BinaryIO, err: BinaryIO, exit_grace: int) -> int:
+    started = time.time_ns()
+    proc = subprocess.Popen(plan.argv, stdin=subprocess.PIPE, stdout=out, stderr=err,
+                            cwd=plan.cwd, env=plan.env, start_new_session=os.name != "nt")
+    try:
+        with proc.stdin as stdin:
+            stdin.write(task.text)
+    except BrokenPipeError:
+        # As with subprocess.run, report the CLI's own status if it exits before reading stdin.
+        pass
+
+    reply_seen_at = None
+    while True:
+        code = proc.poll()
+        if code is not None:
+            return code
+        now = time.monotonic()
+        if reply_seen_at is None:
+            try:
+                reply = last.stat()
+            except FileNotFoundError:
+                pass  # The CLI has not written its reply yet.
+            else:
+                if reply.st_size > 0 and reply.st_mtime_ns >= started:
+                    reply_seen_at = now
+        timeout = 5
+        if reply_seen_at is not None:
+            remaining = exit_grace - (now - reply_seen_at)
+            if remaining <= 0:
+                stop_process_tree(proc)
+                print(f"WARN: {executor} wrote its final reply but did not exit within "
+                      f"{exit_grace}s; stopped its process tree")
+                return 0
+            timeout = min(timeout, remaining)
+        try:
+            return proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            continue
 
 
 def main(executor: str, description: str, make_plan, add_args=None,
          argv: Optional[Sequence[str]] = None) -> int:
     """make_plan(args, extra, task, workdir, bin_path, last) -> Plan; add_args(parser) adds CLI-specific flags."""
+    # The caller is usually another agent reading a pipe. On Windows a pipe gets the legacy code page,
+    # which garbles non-ASCII brief paths; print UTF-8 instead.
+    if isinstance(sys.stdout, io.TextIOWrapper) and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     own, extra = split_passthrough(sys.argv[1:] if argv is None else argv)
     parser = build_parser(executor, description)
     if add_args is not None:
@@ -187,7 +235,9 @@ def main(executor: str, description: str, make_plan, add_args=None,
     args = parser.parse_args(own)
     try:
         task = load_task(args)
-        workdir = resolve_workdir(args, task)
+        workdir = Path.cwd() if args.workdir is None else args.workdir.resolve()
+        if not workdir.is_dir():
+            raise InputError(f"--workdir is not a directory: {workdir}")
         for d in args.add_dir:
             if not Path(d).is_dir():
                 raise InputError(f"--add-dir is not a directory: {d}")
@@ -222,9 +272,11 @@ def main(executor: str, description: str, make_plan, add_args=None,
         last.unlink()  # never report a reply left over from an earlier run
     started = time.monotonic()
     with open(log, "wb") as out, open(err, "wb") as errf:
-        proc = subprocess.run(plan.argv, input=task.text, stdout=out, stderr=errf,
-                              cwd=str(plan.cwd), env=plan.env, check=False)
-    code = proc.returncode
+        if plan.reply_written_by_cli:
+            code = run_until_reply(executor, plan, task, last, out, errf, args.exit_grace)
+        else:
+            code = subprocess.run(plan.argv, input=task.text, stdout=out, stderr=errf,
+                                  cwd=plan.cwd, env=plan.env, check=False).returncode
     session = None
     if plan.parse is not None:
         raw = log.read_text(encoding="utf-8", errors="replace")

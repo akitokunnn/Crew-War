@@ -25,13 +25,14 @@ needs taste, and investigations that need many small decisions along the way.
 ## Command
 
 ```bash
-python <skill-dir>/scripts/run_claude.py --task <brief.md> --mode read|write|full \
+python <skill-dir>/scripts/run_claude.py --task <brief.md> [--mode read|write|full] \
     [--workdir <dir>] [--model <model>] [--effort low|medium|high] [--resume <session>] \
     [--add-dir <dir>] [--keep-env NAME] [--require-closed <program>] [-- <extra claude args>]
 ```
 
-It runs `claude -p --output-format json ...` in `--workdir` with the brief on stdin; the result's
-`result` field becomes `<brief>_last.md`.
+It runs `claude -p --output-format json ...` with the brief on stdin. The `result` field becomes
+`<brief>_last.md`. `--mode` defaults to `full` and `--workdir` defaults to the caller's current
+directory.
 
 | Launcher option | Claude Code setting |
 |---|---|

@@ -26,13 +26,15 @@ Use **one resumed session** for multi-round tweaks of the same thing.
 ## Command
 
 ```bash
-python <skill-dir>/scripts/run_gemini.py --task <brief.md> --mode read|write|full \
+python <skill-dir>/scripts/run_gemini.py --task <brief.md> [--mode read|write|full] \
     [--workdir <dir>] [--model <model>] [--resume <session>] [--add-dir <dir>] [--trust] \
     [--require-closed <program>] [-- <extra gemini args>]
 ```
 
-It runs `gemini -p "<short pointer>" --output-format json ...` with the brief on stdin; the reply's
+It runs `gemini -p "<short pointer>" --output-format json ...` with the brief on stdin. The reply's
 `response` field becomes `<brief>_last.md`.
+
+`--mode` defaults to `full`. `--workdir` defaults to the caller's current directory.
 
 | Launcher option | Gemini CLI setting |
 |---|---|

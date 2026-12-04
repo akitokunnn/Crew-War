@@ -138,10 +138,21 @@ the exit code.
 | Claude Code | [`run_claude.py`](skills/dispatch/scripts/run_claude.py) | Judgment-heavy work, leading a block, independent review | [claude-code.md](skills/dispatch/references/claude-code.md) |
 
 ```bash
-python3 run_<executor>.py --task <brief.md> --mode read|write|full \
-    [--workdir DIR] [--model M] [--effort E] [--resume SESSION] [--add-dir DIR] \
+python3 run_<executor>.py --task <brief.md> [--mode read|write|full] \
+    [--workdir DIR] [--model M] [--resume SESSION] [--add-dir DIR] \
     [--require-closed PROGRAM] [--keep-env NAME] [--dry-run] [-- extra CLI args]
 ```
+
+`--mode` defaults to `full` with unrestricted permissions. Pass `--mode read` or `--mode write`
+to limit permissions. `--workdir` defaults to the caller's current directory.
+
+Codex disables the computer-use and browser plugins and the `node_repl` MCP server by default.
+Pass `--allow-computer-use` to use your existing settings. If Codex stays open after writing its
+final reply, the launcher stops its process tree after `--exit-grace SECONDS` (default `60`),
+prints a warning, and exits successfully.
+
+Use `python3 <skill-dir>/scripts/detect.py [--json]` to check which executors are on `PATH`,
+read their versions, and check Codex's existing login status. [Executor probe](skills/dispatch/scripts/detect.py)
 
 Started from inside a Claude Code session, the Claude Code launcher clears the `ANTHROPIC_*` and
 `CLAUDE_CODE_*` variables that session exported, so the child uses its own login. Keep one on purpose
@@ -183,7 +194,7 @@ skills/
     references/drift.md         noticing and correcting executor drift
     references/templates.md     read brief, build brief, delivery, plan, correction
     references/defensive-code.md  survey and clean up defensive code
-    scripts/run_codex.py, run_gemini.py, run_claude.py, _runner.py
+    scripts/run_codex.py, run_gemini.py, run_claude.py, detect.py, _runner.py
 docs/case-study.md              one real run, with lessons
 examples/                       smoke brief; documents of a small fictional war room
 tests/                          launcher tests, content checks, live prompt checks
