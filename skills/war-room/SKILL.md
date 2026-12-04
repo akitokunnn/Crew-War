@@ -34,6 +34,7 @@ user still wants a war room, run one.
 | Narrator | the leader for small blocks; its own agent for big batches | Collects evidence for the user from day one; it grows into the report | Building |
 | Watchdog | `scripts/watchdog.sh` plus the lead | Wakes the lead when nobody is working and nothing was delivered | Talking otherwise |
 | Test line | an independent leader | Writes end-to-end tests from the usage paths and acceptance criteria only, without reading the implementation | Changing product code |
+| Visual owner | an agent with a designer's eye, named at the start whenever there is UI work | Sets colour, hierarchy and readability; checks the screenshots of every screen before it is delivered: can you tell things apart and read them at a glance? | Changing business logic |
 
 Choose models by difficulty: rigid long work to a cheaper, steady model; hard or creative work to the
 strongest. Follow what the user says about tiers and speed; ask when unsure.
@@ -78,7 +79,11 @@ See [references/documents.md](references/documents.md) for skeletons.
    know it is finished", including the empty state, first use and a lost connection. If you cannot
    write the path, the design is not finished.
 3. Milestones, cut along module boundaries; define the interfaces between modules first.
-4. Work split: by usage path where possible, with no file owned by two blocks.
+4. Work split: by usage path where possible, with no file owned by two blocks. **Run in parallel
+   whatever can run in parallel**: serialize only on a real dependency (needing the other side's
+   output, touching the same files). Independent packages inside one block each get their own
+   worktree and run at the same time. The longest line sets the delivery date: find it first, split
+   it first, and split it again if it starts to drag.
 5. What the AI decided for you.
 6. Acceptance: every requirement maps to a check that can pass or fail.
 
@@ -86,6 +91,11 @@ Have another agent critique the plan once. Accept or reject each point and **rew
 place**; do not append a "patches" section.
 
 One batch, one core goal. Get one core usage path working end to end before widening.
+
+Keep the scope to what can be polished. The amount of UI detail grows with the number of entry
+points and states: every new entry point is more to walk through, more names to keep consistent,
+more feel to tune. While what exists is still rough, polish it instead of adding entry points; when
+unsure, do one thing fewer and do the rest well.
 
 ## 5. Building
 
@@ -131,7 +141,10 @@ One batch, one core goal. Get one core usage path working end to end before wide
 
 - Merge blocks: keep what each side added; where the same spot has an old and a new way, keep the new.
 - **Final review**: an agent that took no part walks the finished product through the core document
-  from scratch, in the same environment the user has. It notes what is confusing, where it cannot
+  from scratch, in the same environment the user has: if the user works in a desktop window, walk it
+  in the desktop window, with data at real scale; a browser with test data does not count. For
+  anything with a UI, the lead also looks at the key screens personally instead of only reading the
+  conclusions. It notes what is confusing, where it cannot
   tell what happened, entry points it cannot find, inconsistent names, waits after a click, and
   panels that disturb the main window.
 - **Benchmark**: if the project has one, run it when the user said to and compare with the last version.
@@ -144,7 +157,9 @@ One batch, one core goal. Get one core usage path working end to end before wide
     evidence along the way, have whoever knows the work best write it;
   - critique it before sending: does the first screen give the conclusion? what will the user ask?
     is "what the AI decided for you" visible? are next steps and the code location clear?
-  - only a few things the user should try by hand;
+  - only a few things the user should try by hand (three to five). If the user has no time to try
+    them, the lead walks those paths on a real device and records short clips and screenshots as
+    evidence, one point per clip, stating any simulation used;
   - the last line says where the code is.
 - Turn the user's follow-up questions and complaints about the report into principles for the next one.
 

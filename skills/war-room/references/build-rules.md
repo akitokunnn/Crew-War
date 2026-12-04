@@ -24,7 +24,11 @@ them in rather than rewriting them.
 - Coding requirements and error-handling principles: <pasted from the dispatch skill>.
 - Data models, storage formats, protocols and module boundaries change only as the plan's frozen
   interfaces say; anything beyond that, stop and report.
-- User-facing text is short and plain, without internal names.
+- User-facing text is short and plain, without internal names. Each concept's display text (states,
+  buttons, levels, model names) is defined in one place, so every screen calls it the same thing.
+- A click responds at once: a change that only affects the page does not wait on the backend; a
+  multi-step flow (onboarding, wizards, multi-field forms) keeps choices in the page and saves once
+  at the last step. Where waiting is unavoidable, say what the user sees while waiting.
 
 ## Red lines
 
