@@ -25,6 +25,9 @@ If it does not exist, set it up before the first launch:
 2. Ask the user to confirm, in one message, each question with your suggested answer:
    - **Executors**: which of the detected CLIs to use, and whether each is signed in. A CLI that is
      missing or signed out is left out until the user installs it or signs in themselves.
+     If the user reaches an executor through a launcher of their own (a company gateway, a
+     wrapper with its own sessions), record that launcher's commands and habits in the file and
+     use it instead of the bundled one for that executor.
    - **Models**: for each kind of job (long rigid work, hard or creative work, visual review) which
      executor, model and reasoning effort to use by default, and whether premium or "fast" service
      tiers may ever be used.
