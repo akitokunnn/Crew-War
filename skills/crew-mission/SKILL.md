@@ -84,11 +84,12 @@ and the war-room skill uses them too.
    commit ids stay out of what you tell the user unless they ask.
 2. **Branch first, worktree only when needed.** In a large repository the default is a branch in the
    main working folder, one job after another. Read-only work needs no branch. Open a worktree only
-   when code must change in parallel; whether it is a branch or a worktree is the main session's
-   call. Worktrees go in a git-ignored temporary folder inside the project's main folder (for
+   when code must change in parallel; whether it is a branch or a worktree is the call of the
+   session that owns the job. Worktrees go in a git-ignored temporary folder inside the project's main folder (for
    example `Temp/worktrees/`), not in folders that individual tools keep for themselves. In a very
    large repository a worktree may skip big asset folders it does not need (sparse checkout and the
-   like), again the main session's call.
+   like), again that session's call. When a coordinator runs several missions, anything that is
+   about conflicts between missions is the coordinator's call instead (section 5).
 3. **Branches are short-lived**: a branch does not outlive its job. It is merged and deleted at
    wrap-up.
 4. **Protect the user's changes before starting**: if the main working folder has changes the user
@@ -101,8 +102,8 @@ For a mission: commit on the mission's branch as stages finish. Until the user a
 stays on that branch or in that worktree exactly as delivered.
 
 **Parallel missions**: if one mission is delivered but not yet approved and the next one must change
-the same code, the next one gets its own worktree (the main session or the coordinator decides; when
-the overlap cannot be avoided, open the worktree).
+the same code, the next one gets its own worktree. With a coordinator, the coordinator decides this; without
+one, the next mission's own session does. When the overlap cannot be avoided, open the worktree.
 
 ## 4. Deliver, then wrap up after approval
 
