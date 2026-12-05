@@ -1,24 +1,115 @@
 <p align="center">
-  <img src="assets/logo.svg" width="104" alt="agent-war-room logo: a round table with a lead seat linked to three seats">
+  <img src="assets/logo.svg" width="104" alt="Crew-War logo: a round table with a lead seat linked to three seats">
 </p>
 
-<h1 align="center">agent-war-room</h1>
+<h1 align="center">Crew-War</h1>
 
 <p align="center">
-  <b>Run big software work with a team of AI agents. You show up at the start and at the end.</b><br>
-  In between, a reviewer and a watchdog hold the line, and an executor's "done" counts only after someone else re-runs it.<br>
-  <sub>Two agent skills for Claude Code and Codex: <code>war-room</code> runs the team; <code>dispatch</code> hands work to Codex, Gemini CLI or Claude Code and checks it.</sub>
+  <b>Agent skills that let a crew of AI agents carry software work from "here is what I want" to a report you approve.</b><br>
+  You align at the start and look at the result at the end. In between, the work runs itself, and nothing counts as done until someone other than its author has re-run it.
+</p>
+
+<p align="center">
+  <a href="https://github.com/akitokunnn/Crew-War/actions/workflows/ci.yml"><img src="https://github.com/akitokunnn/Crew-War/actions/workflows/ci.yml/badge.svg" alt="Skill checks"></a>
+  <img src="https://img.shields.io/badge/python-3.9%2B-3776ab" alt="Python 3.9+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT license"></a>
 </p>
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#executors">Executors</a> ·
-  <a href="#case-study">Case&nbsp;study</a> ·
-  <a href="#repository-layout">Layout</a> ·
+  <a href="#three-sizes-of-work">Three sizes</a> ·
+  <a href="#the-skills">Skills</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
+
+---
+
+Crew-War is three skills for Claude Code, Codex and any other client that loads agent skills. They
+are written procedures your coding agent follows, plus a few small launcher scripts. There is no
+server and no framework to run.
+
+| Skill | What it is for |
+|---|---|
+| [`crew-mission`](skills/crew-mission/SKILL.md) | One job, one session, seen through: align, build, check, report, clean up |
+| [`war-room`](skills/war-room/SKILL.md) | Big work split into blocks that run in parallel, with a reviewer and a watchdog |
+| [`dispatch`](skills/dispatch/SKILL.md) | Hand work to Codex, Gemini CLI or Claude Code as an executor, and accept it only after re-running it |
+
+## Install
+
+Copy all three folders from `skills/` into your client's skills folder. `crew-mission` and
+`war-room` rely on `dispatch` for handing out work, and on each other for shared rules.
+
+```bash
+git clone https://github.com/akitokunnn/Crew-War.git ~/Crew-War
+
+# Claude Code (personal scope)
+mkdir -p ~/.claude/skills
+cp -r ~/Crew-War/skills/* ~/.claude/skills/
+
+# Codex (personal scope)
+mkdir -p ~/.agents/skills
+cp -r ~/Crew-War/skills/* ~/.agents/skills/
+```
+
+| Client | Project scope | Personal scope | Invoke |
+|---|---|---|---|
+| Claude Code | `.claude/skills/<skill>` | `~/.claude/skills/<skill>` | `/crew-mission`, `/war-room`, `/dispatch`, or just describe the work |
+| Codex | `.agents/skills/<skill>` | `~/.agents/skills/<skill>` | `$crew-mission`, `$war-room`, `$dispatch`, or just describe the work |
+
+Use symlinks (`ln -s`) instead if you want `git pull` to update the installed skills. On Windows,
+copy the folders with Explorer or `Copy-Item -Recurse`. Deleting the folders uninstalls them. See
+[Claude Code skills](https://code.claude.com/docs/en/skills) and
+[Codex skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+
+**Requirements**: Python 3.9+ (launchers, standard library only), Git, Bash for the watchdog (Git
+Bash on Windows), and at least one executor CLI you are signed in to:
+[Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+or [Claude Code](https://code.claude.com/docs).
+
+## Three sizes of work
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/tiers-dark.svg">
+    <img src="docs/images/tiers-light.svg" width="900" alt="Three sizes of work. Just do it: a question, a small fix, or work already aligned step by step. Crew mission: one job worth writing down; align with a mission doc, build, check, deliver, clean up. War room: several blocks in parallel; align, plan, a leader per block, reviewer and watchdog, final review. Dispatch serves both crew missions and war rooms.">
+  </picture>
+</p>
+
+The agent picks the size first and tells you which in a line; your call wins.
+
+| Size | Pick it when | What you do |
+|---|---|---|
+| **Just do it** | A question, a small fix, or work you have already aligned with the agent bit by bit in the conversation | Ask; read the answer |
+| **Crew mission** | One job worth writing down: a feature, a stubborn bug, reworking one module | Align at the start; look at the report at the end |
+| **War room** | Several blocks that need their own leaders and run in parallel for hours or days | The same; in between, asked only in five cases |
+
+## The skills
+
+### crew-mission: one session owns one job
+
+You talk to one session. It opens a **mission doc** as soon as alignment starts and keeps it current
+while you talk: the vision in your words, the main line it must not drift from, what is decided and
+what is not wanted. It asks what it needs, one question at a time, each with a suggested answer, and
+starts when you agree.
+
+Then it runs straight through. A **progress file** records when each stage finished and what it
+produced. Long work goes to executors through `dispatch`, chosen by the kind of work. The session
+re-runs everything itself and has an independent agent review anything beyond a small change.
+
+At the end you get a **report** written for this job: the conclusion first, what the AI decided for
+you, how it was tested, and where the code is in one sentence. The hand-test list holds only what
+the AI could not test itself, ideally with a build you can try right away. Git stays out of your
+way: one branch per mission, committed, merged and cleaned up by the AI; pushing, merging into the
+main branch and releasing wait for your word. The mission is done when you have looked at the
+report.
+
+Running several missions at once? One main session can act as **coordinator**: you align with each
+mission session yourself; the coordinator then watches them to the end, nudges any that stall, and
+checks each result against its mission doc.
+
+### war-room: big work, a team, you at both ends
 
 <p align="center">
   <picture>
@@ -27,109 +118,23 @@
   </picture>
 </p>
 
----
+The main session is the **lead**: it aligns with you exactly as a crew mission does, writes the plan
+(usage paths for every feature, milestones along module boundaries, interfaces first, a check for
+every requirement), and starts one **leader** per block. Leaders brief executors and re-run their
+results. An independent **reviewer** looks only for real problems, with a round limit. A
+**watchdog** wakes the lead when nobody is working and nothing was delivered. A separate **test
+line** writes end-to-end tests from your usage paths without reading the implementation.
 
-**What is different here**
+Once aligned, you are asked only in five cases: the agents cannot agree, something is irreversible,
+it costs money, it faces the outside world, or it would reverse a direction you set. The rest is
+decided for you and listed in the report.
 
-- **You appear twice.** At the start you agree on what to build; at the end you approve a report.
-  In between, the agents ask you only in five cases: they cannot agree, something is irreversible,
-  it costs money, it faces the outside world, or it would reverse a direction you set.
-- **Gates in the middle.** An independent reviewer checks every block for real problems, with a
-  round limit. A watchdog wakes the lead when nobody is working. A separate test line writes
-  end-to-end tests from your usage paths without reading the implementation.
-- **"Done" is not evidence.** An executor's report is a claim. Leaders re-run the tests, read the
-  diff and look at the screenshots before anything counts.
+### dispatch: executors whose "done" is checked
 
-It is not a framework. There is no server and no orchestration code to run: the skills are written
-procedures your existing coding agent follows, plus small launcher scripts for the executor CLIs.
-
-## Install
-
-Install **both** folders from `skills/`: `war-room` relies on `dispatch` for everything about handing
-work to an executor. Pick one scope per client.
-
-| Client | Project scope | Personal scope | Invoke |
-|---|---|---|---|
-| Claude Code | `.claude/skills/<skill>` | `~/.claude/skills/<skill>` | `/war-room`, `/dispatch`, or just describe the task |
-| Codex | `.agents/skills/<skill>` | `~/.agents/skills/<skill>` | `$war-room`, `$dispatch`, the skill picker, or just describe the task |
-
-```bash
-git clone https://github.com/akitokunnn/agent-war-room.git ~/agent-war-room
-
-# Claude Code, personal scope
-mkdir -p ~/.claude/skills
-cp -r ~/agent-war-room/skills/war-room ~/agent-war-room/skills/dispatch ~/.claude/skills/
-
-# Codex, personal scope
-mkdir -p ~/.agents/skills
-cp -r ~/agent-war-room/skills/war-room ~/agent-war-room/skills/dispatch ~/.agents/skills/
-```
-
-Prefer symlinks (`ln -s`) if you want `git pull` in the clone to update the installed skills. On
-Windows, copy the two folders with Explorer or `Copy-Item -Recurse`. Removing the folders uninstalls
-them. See [Claude Code skills](https://code.claude.com/docs/en/skills) and
-[Codex skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) for where each client looks.
-
-### Requirements
-
-| Component | Needed for |
-|---|---|
-| Python 3.9+ | The executor launchers (standard library only) |
-| Git | Worktrees, diffs, the acceptance checks |
-| Bash | The watchdog (Git Bash works on Windows) |
-| At least one executor CLI, signed in: [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Claude Code](https://code.claude.com/docs) | Doing the work |
-
-## Quickstart
-
-1. **Install both skills** as above.
-2. **Smoke-test an executor** on a throwaway folder. This one is read-only (bash or Git Bash; use
-   `python` instead of `python3` where that is the name, and `~/.agents/skills/...` if you installed
-   for Codex):
-
-   ```bash
-   mkdir -p /tmp/awr-smoke && echo hello > /tmp/awr-smoke/a.txt
-   python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
-       --task ~/agent-war-room/examples/smoke/list-files_brief.md \
-       --mode read --workdir /tmp/awr-smoke
-   ```
-
-   You should see `claude exit=0 ...` and the file list in
-   `examples/smoke/list-files_brief_last.md`. Swap in `run_codex.py` or `run_gemini.py` for the
-   other executors. Add `--dry-run` to print the command without calling any AI.
-3. **Ask your agent for something big**, in your own words:
-
-   > *"Use the war room for this: shared lists in our to-do app. Two people edit the same list, changes show up on the other phone within seconds, nothing typed offline is lost."*
-
-   It will question you until the goal is clear, show you a short core document, and start only
-   when you say so. For a single job, ask it to *dispatch* instead: *"Dispatch this to Codex: rename
-   `getUser` to `fetchUser` across the repo and run the tests."*
-
-[`examples/`](examples/README.md) has a smoke brief and the documents of a small fictional war room.
-
-## How it works
-
-| Step | Who | What happens |
-|---|---|---|
-| 1. Size it | Lead | Just do it, run it as a task, or open a war room. Not everything needs a team |
-| 2. Align | Lead and you | One question at a time until you both describe the goal the same way; written into the core document |
-| 3. Plan | Lead | Usage paths for every feature, milestones along module boundaries, interfaces first, a check for every requirement; critiqued once, rewritten in place |
-| 4. Build | Leaders and executors | One leader per block; executors build from briefs; cross-block matters go on a numbered, append-only board |
-| 5. Check | Reviewer, test line, leaders | Re-run everything; real problems only; round limits; drift gets corrected or rolled back |
-| 6. Keep moving | Watchdog | Wakes the lead when nothing moves; a heartbeat catches processes that only look busy |
-| 7. Finish | Lead | Merge, independent final review, clean up temporary copies, and a report designed for this task |
-
-Every working agent starts with the same three documents: the project's **compass**, this work's
-**core document**, and the **module documents** it touches. Your own words are kept in an
-append-only log, so nobody's summary replaces what you actually said.
-
-The skills state principles and leave the specifics to your project. Model choice follows the same
-idea: rigid long work to a steady, cheaper model; hard or creative work to the strongest one you have.
-
-## Executors
-
-`dispatch` handles three executor CLIs with one flow. Each has a launcher that reads the brief from a
-file or stdin, writes logs next to the brief, saves the final reply as `<brief>_last.md`, and prints
-the exit code.
+`dispatch` is how both of the others hand out work. The dispatching session writes a brief (the goal
+quoted from the mission doc, numbered scope, red lines, coding principles), launches an executor in
+the background, and accepts nothing it has not re-run. On first use it detects the executor CLIs on
+your machine and asks you once which to use for what.
 
 | Executor | Launcher | Typical work | Notes |
 |---|---|---|---|
@@ -143,30 +148,54 @@ python3 run_<executor>.py --task <brief.md> [--mode read|write|full] \
     [--require-closed PROGRAM] [--keep-env NAME] [--dry-run] [-- extra CLI args]
 ```
 
-`--mode` defaults to `full` with unrestricted permissions. Pass `--mode read` or `--mode write`
-to limit permissions. `--workdir` defaults to the caller's current directory.
+- The brief goes in on stdin; the final reply lands in `<brief>_last.md`, logs next to it, and the
+  exit code is printed last.
+- `--mode` defaults to `full`; pass `read` or `write` to sandbox. `--workdir` defaults to the
+  caller's directory.
+- Codex runs with the computer-use and browser plugins and the `node_repl` MCP server off unless
+  `--allow-computer-use`; if it stays open after its final reply, its process tree is stopped after
+  `--exit-grace` seconds (default 60).
+- Started from inside Claude Code, the Claude Code launcher clears the parent's `ANTHROPIC_*` and
+  `CLAUDE_CODE_*` variables so the child uses its own login (`--keep-env NAME` keeps one).
+- `python3 <skill-dir>/scripts/detect.py [--json]` lists the executors on `PATH`, their versions and
+  Codex's login state.
 
-Codex disables the computer-use and browser plugins and the `node_repl` MCP server by default.
-Pass `--allow-computer-use` to use your existing settings. If Codex stays open after writing its
-final reply, the launcher stops its process tree after `--exit-grace SECONDS` (default `60`),
-prints a warning, and exits successfully.
-
-Use `python3 <skill-dir>/scripts/detect.py [--json]` to check which executors are on `PATH`,
-read their versions, and check Codex's existing login status. [Executor probe](skills/dispatch/scripts/detect.py)
-
-Started from inside a Claude Code session, the Claude Code launcher clears the `ANTHROPIC_*` and
-`CLAUDE_CODE_*` variables that session exported, so the child uses its own login. Keep one on purpose
-with `--keep-env NAME`.
+Every build brief also carries the
+[working principles](skills/dispatch/references/working-principles.md): think before writing,
+simplest thing that works, surgical changes, goal-driven, modular. The first four are adapted from
+[andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
 
 **Release checks** (Windows, read-only smoke task, cheapest model of each CLI): Codex CLI 0.172.0 and
-Claude Code 2.1.333 ran end to end, including resuming a session. Gemini CLI 0.65.0 was launched
-correctly but the test account was not eligible to use it, so the Gemini path is **not verified
-end to end** yet; reports are welcome.
+Claude Code 2.1.333 ran end to end, including resuming a session. Gemini CLI 0.65.0 launched
+correctly but the test account was not eligible to use it, so the Gemini path is **not verified end
+to end** yet; reports are welcome.
 
-## Case study
+## Examples
 
-One real run: five batches and about 30 blocks in parallel for about 17 hours, 14 AI leaders, about
-250 executor runs, and the lessons that became the principles in these skills: [docs/case-study.md](docs/case-study.md).
+**Try an executor** on a throwaway folder (read-only; use `python` where that is the name, and
+`~/.agents/skills/...` if you installed for Codex):
+
+```bash
+mkdir -p /tmp/awr-smoke && echo hello > /tmp/awr-smoke/a.txt
+python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
+    --task ~/Crew-War/examples/smoke/list-files_brief.md \
+    --mode read --workdir /tmp/awr-smoke
+```
+
+You should see `claude exit=0 ...` and the file list in `examples/smoke/list-files_brief_last.md`.
+Add `--dry-run` to print the command without calling any AI.
+
+**Then just describe the work** in your own words:
+
+| You say | What happens |
+|---|---|
+| *"Add CSV export to the reports page. See it through, I'll look at the result."* | A crew mission: a few questions one at a time, a mission doc, then a report |
+| *"Use the war room: shared lists in our to-do app, changes show up on the other phone within seconds, nothing typed offline is lost."* | A war room: alignment, a plan you approve, leaders per block |
+| *"Dispatch this to Codex: rename `getUser` to `fetchUser` across the repo and run the tests."* | One brief, one executor run, re-checked before you hear "done" |
+
+[`examples/`](examples/README.md) has the smoke brief and the documents of a small fictional war
+room. [docs/case-study.md](docs/case-study.md) is one real run: five batches, about 30 blocks in
+parallel over about 17 hours, and the lessons that became these principles.
 
 <p align="center">
   <a href="docs/case-study.md">
@@ -177,27 +206,56 @@ One real run: five batches and about 30 blocks in parallel for about 17 hours, 1
   </a>
 </p>
 
+## FAQ
+
+**Do I need a particular tool or app?**
+No. The skills talk about a main session and separate sessions; anything that can run several agent
+sessions works, for example a Claude Code main session with sub-agents or other sessions.
+
+**Will the agent keep asking me things?**
+While aligning, yes: it asks what it needs, one question at a time, with a suggested answer. Once
+the work is aligned and running, it comes back only in the five cases above.
+
+**Which models does it use?**
+Whatever you set on first use. The rule of thumb: long, rigid work to a cheaper, steady model; hard
+or creative work to the strongest you have. No model names are pinned in the skills.
+
+**When is a job "done"?**
+A small job, when the agent finishes it. A crew mission or war room that ends in a report, when you
+have looked at the report. If you are not happy, say so in a sentence and it goes back to work.
+
+**What happens to my git history?**
+One branch per job, committed and merged by the AI, with temporary branches, worktrees and copies
+removed before you are handed the result. Pushing, merging into the main branch and releasing happen
+only when you say so.
+
+**Does a change to an AI's behaviour get tested for real?**
+Yes. After the automated tests, it gets one real run with a cheap model (a mid-tier one when the
+behaviour is hard) in an isolated home and work folder, and the report says what the AI actually did.
+
 ## Repository layout
 
 ```
 skills/
+  crew-mission/
+    SKILL.md                      sizes, alignment, progress, git, delivery, coordinator
+    references/mission-files.md   mission doc and progress file skeletons
   war-room/
-    SKILL.md                    roles, documents, alignment, plan, build, review, wrap-up
-    references/documents.md     skeletons: compass, core document, board, user's words, plan
-    references/build-rules.md   starting point for a batch's build rules
-    scripts/watchdog.sh         wakes the lead when nothing moves
+    SKILL.md                      roles, plan, build, gates, watchdog, wrap-up
+    references/documents.md       compass, board, user's words, plan, leader brief
+    references/build-rules.md     starting point for a batch's build rules
+    scripts/watchdog.sh           wakes the lead when nothing moves
   dispatch/
-    SKILL.md                    who gets what, briefs, coding rules, error handling, acceptance
-    references/codex.md         Codex specifics
-    references/gemini.md        Gemini CLI specifics
-    references/claude-code.md   Claude Code specifics
-    references/drift.md         noticing and correcting executor drift
-    references/templates.md     read brief, build brief, delivery, plan, correction
+    SKILL.md                      who gets what, briefs, coding rules, acceptance
+    references/working-principles.md  principles pasted into every build brief
+    references/templates.md       read brief, build brief, delivery, plan, correction
+    references/drift.md           noticing and correcting executor drift
     references/defensive-code.md  survey and clean up defensive code
+    references/codex.md, gemini.md, claude-code.md   executor specifics
     scripts/run_codex.py, run_gemini.py, run_claude.py, detect.py, _runner.py
-docs/case-study.md              one real run, with lessons
-examples/                       smoke brief; documents of a small fictional war room
-tests/                          launcher tests, content checks, live prompt checks
+docs/                             case study and figures
+examples/                         smoke brief; documents of a small fictional war room
+tests/                            launcher tests, content checks, live prompt checks
 ```
 
 ## Design principles
@@ -205,12 +263,12 @@ tests/                          launcher tests, content checks, live prompt chec
 - **Principles, not recipes.** Specific commands and numbers get copied blindly; reasons travel.
 - **Do not box the models in.** Guidance explains why; mechanisms guard only the red lines.
 - **The author is not the judge.** Executors build, someone else checks, and checks are re-run.
-- **Quiet by default.** No progress chatter; the user hears the short version.
-- **No trace.** Tests and trial runs stay out of the user's real data, desktop and history.
+- **Quiet by default.** No progress chatter; you hear the short version.
+- **No trace.** Tests and trial runs stay out of your real data, desktop and history.
 
 ## Contributing
 
-Issues and pull requests are welcome: executor notes for other CLIs, sharper wording of a principle,
+Issues and pull requests are welcome: notes for other executor CLIs, sharper wording of a principle,
 case studies. Keep the scripts dependency-free.
 
 ```bash

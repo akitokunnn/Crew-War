@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>三档活</title><desc>按大小选。小事：一个问题、一处小改，或已经在对话里一点点对齐过的活；直接做、自己查、说一句改了什么。Crew-mission：一件值得写下来的事；对齐时就开任务文档，执行方干活并记进度，复核，交报告，清理。作战室：多块并行的大活；对齐、规划、每块一个 Leader、验收员和看门狗、终审和报告。dispatch 在后两档里把活派给 Codex、Gemini CLI 或 Claude Code。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker></defs>
+<path d="M60,40 L1140,40" fill="none" stroke="#8c959f" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="510" y="27" width="180" height="26" rx="4" fill="#ffffff"/>
+<text x="600" y="46" text-anchor="middle" font-size="15" font-weight="600" fill="#59636e">按大小选</text>
+<text x="60" y="66" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">小</text>
+<text x="1140" y="66" text-anchor="end" font-size="14" font-weight="400" fill="#59636e">大</text>
+<rect x="30" y="84" width="360" height="486" rx="14" fill="#59636e19" stroke="#59636e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="54" y="124" text-anchor="start" font-size="22" font-weight="700" fill="#59636e">小事直接做</text>
+<text x="366" y="124" text-anchor="end" font-size="14" font-weight="600" fill="#59636e">不用技能</text>
+<path d="M50,142 L370,142" stroke="#59636e" stroke-opacity="0.35" stroke-width="1.2"/>
+<text x="54" y="168" text-anchor="start" font-size="12.5" font-weight="700" fill="#59636e">什么时候用</text>
+<text x="54" y="192" text-anchor="start" font-size="15.5" font-weight="400" fill="#1f2328">一个问题、一处小改，</text>
+<text x="54" y="214" text-anchor="start" font-size="15.5" font-weight="400" fill="#1f2328">或已在对话里一点点对齐过</text>
+<circle cx="66" cy="250" r="12" fill="#59636e"/>
+<text x="66" y="255" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">1</text>
+<path d="M66,263 L66,287" stroke="#59636e" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="90" y="251" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">直接做</text>
+<text x="90" y="272" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">就在当前会话，不写文档</text>
+<circle cx="66" cy="300" r="12" fill="#59636e"/>
+<text x="66" y="305" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">2</text>
+<path d="M66,313 L66,337" stroke="#59636e" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="90" y="301" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">自己查</text>
+<text x="90" y="322" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">跑一遍、看一眼</text>
+<circle cx="66" cy="350" r="12" fill="#59636e"/>
+<text x="66" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">3</text>
+<text x="90" y="351" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">说清改了什么</text>
+<text x="90" y="372" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">一两句话</text>
+<path d="M50,500 L370,500" stroke="#59636e" stroke-opacity="0.35" stroke-width="1.2"/>
+<text x="54" y="528" text-anchor="start" font-size="15.5" font-weight="600" fill="#8250df">你：提问，看回答</text>
+<rect x="420" y="84" width="360" height="486" rx="14" fill="#0969da19" stroke="#0969da" stroke-width="1.6"/>
+<text x="444" y="124" text-anchor="start" font-size="22" font-weight="700" fill="#0969da">Crew-mission</text>
+<text x="756" y="124" text-anchor="end" font-size="14" font-weight="600" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">crew-mission</text>
+<path d="M440,142 L760,142" stroke="#0969da" stroke-opacity="0.35" stroke-width="1.2"/>
+<text x="444" y="168" text-anchor="start" font-size="12.5" font-weight="700" fill="#59636e">什么时候用</text>
+<text x="444" y="192" text-anchor="start" font-size="15.5" font-weight="400" fill="#1f2328">一件值得写下来的事：</text>
+<text x="444" y="214" text-anchor="start" font-size="15.5" font-weight="400" fill="#1f2328">一个功能、难缠的 bug、一个模块</text>
+<circle cx="456" cy="250" r="12" fill="#0969da"/>
+<text x="456" y="255" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">1</text>
+<path d="M456,263 L456,287" stroke="#0969da" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="480" y="251" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">对齐</text>
+<text x="480" y="272" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">从第一句话起就开任务文档</text>
+<circle cx="456" cy="300" r="12" fill="#0969da"/>
+<text x="456" y="305" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">2</text>
+<path d="M456,313 L456,337" stroke="#0969da" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="480" y="301" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">推进</text>
+<text x="480" y="322" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">派执行方 · 每阶段记进度</text>
+<circle cx="456" cy="350" r="12" fill="#0969da"/>
+<text x="456" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">3</text>
+<path d="M456,363 L456,387" stroke="#0969da" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="480" y="351" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">复核</text>
+<text x="480" y="372" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">亲自复跑 · 独立审一次</text>
+<circle cx="456" cy="400" r="12" fill="#0969da"/>
+<text x="456" y="405" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">4</text>
+<path d="M456,413 L456,437" stroke="#0969da" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="480" y="401" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">交付</text>
+<text x="480" y="422" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">报告 · 只列 AI 测不了的</text>
+<circle cx="456" cy="450" r="12" fill="#0969da"/>
+<text x="456" y="455" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5</text>
+<text x="480" y="451" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">清理</text>
+<text x="480" y="472" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">分支、worktree、副本</text>
+<path d="M440,500 L760,500" stroke="#0969da" stroke-opacity="0.35" stroke-width="1.2"/>
+<text x="444" y="528" text-anchor="start" font-size="15.5" font-weight="600" fill="#8250df">你：开头对齐，</text>
+<text x="444" y="550" text-anchor="start" font-size="15.5" font-weight="400" fill="#8250df">结尾看报告</text>
+<rect x="810" y="84" width="360" height="486" rx="14" fill="#1a7f3719" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="834" y="124" text-anchor="start" font-size="22" font-weight="700" fill="#1a7f37">作战室</text>
+<text x="1146" y="124" text-anchor="end" font-size="14" font-weight="600" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">war-room</text>
+<path d="M830,142 L1150,142" stroke="#1a7f37" stroke-opacity="0.35" stroke-width="1.2"/>
+<text x="834" y="168" text-anchor="start" font-size="12.5" font-weight="700" fill="#59636e">什么时候用</text>
+<text x="834" y="192" text-anchor="start" font-size="15.5" font-weight="400" fill="#1f2328">多块并行的大活，</text>
+<text x="834" y="214" text-anchor="start" font-size="15.5" font-weight="400" fill="#1f2328">要跑几小时到几天</text>
+<circle cx="846" cy="250" r="12" fill="#1a7f37"/>
+<text x="846" y="255" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">1</text>
+<path d="M846,263 L846,287" stroke="#1a7f37" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="870" y="251" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">对齐</text>
+<text x="870" y="272" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">核心文档，一次问一个</text>
+<circle cx="846" cy="300" r="12" fill="#1a7f37"/>
+<text x="846" y="305" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">2</text>
+<path d="M846,313 L846,337" stroke="#1a7f37" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="870" y="301" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">规划</text>
+<text x="870" y="322" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">使用路径 · 里程碑 · 接口</text>
+<circle cx="846" cy="350" r="12" fill="#1a7f37"/>
+<text x="846" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">3</text>
+<path d="M846,363 L846,387" stroke="#1a7f37" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="870" y="351" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">施工</text>
+<text x="870" y="372" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">每块一个 Leader · 测试线</text>
+<circle cx="846" cy="400" r="12" fill="#1a7f37"/>
+<text x="846" y="405" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">4</text>
+<path d="M846,413 L846,437" stroke="#1a7f37" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="870" y="401" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">把关</text>
+<text x="870" y="422" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">验收员 · 看门狗防停滞</text>
+<circle cx="846" cy="450" r="12" fill="#1a7f37"/>
+<text x="846" y="455" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5</text>
+<text x="870" y="451" text-anchor="start" font-size="16" font-weight="700" fill="#1f2328">收工</text>
+<text x="870" y="472" text-anchor="start" font-size="14" font-weight="400" fill="#59636e">合并 · 终审 · 报告</text>
+<path d="M830,500 L1150,500" stroke="#1a7f37" stroke-opacity="0.35" stroke-width="1.2"/>
+<text x="834" y="528" text-anchor="start" font-size="15.5" font-weight="600" fill="#8250df">你：只在开头和结尾；</text>
+<text x="834" y="550" text-anchor="start" font-size="15.5" font-weight="400" fill="#8250df">中间只有五种情况找你</text>
+<rect x="420" y="592" width="750" height="70" rx="12" fill="#9a670019" stroke="#9a6700" stroke-width="1.6"/>
+<text x="444" y="622" text-anchor="start" font-size="17" font-weight="700" fill="#9a6700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">dispatch</text>
+<text x="444" y="646" text-anchor="start" font-size="15" font-weight="400" fill="#1f2328">把活派给 Codex · Gemini CLI · Claude Code，亲自复跑才算数</text>
+<path d="M600,570 L600,590" stroke="#9a6700" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M990,570 L990,590" stroke="#9a6700" stroke-width="1.6" stroke-dasharray="4 4"/>
+</svg>
