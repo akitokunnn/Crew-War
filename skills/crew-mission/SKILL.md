@@ -1,6 +1,6 @@
 ---
 name: crew-mission
-description: Run one medium piece of work in a session of its own, from alignment to a report the user has looked at. A mission doc is opened during alignment and kept current (vision, main line, what is decided, what is not wanted); the user is asked one question at a time, each with a suggestion; a progress file records each stage; executors are chosen by the kind of work; the report leads with the conclusion, what the AI decided for the user and where the code is; copies, branches and worktrees are cleaned up. Also covers one coordinator session keeping several missions moving. Use for work bigger than a quick fix but without the several parallel blocks of a war room (a feature, a stubborn bug, reworking one module); when the user says "crew mission", "open a mission", "take this and see it through" (in Chinese: 开个任务、开任务书、专题、Crew-mission). Not for small jobs, or for work the user has already aligned step by step in the conversation: just do those.
+description: Run one medium piece of work in a session of its own, from alignment to a report the user has looked at. A mission doc is opened during alignment and kept current (vision, main line, what is decided, what is not wanted); the user is asked one question at a time, each with a suggestion; a progress file records each stage; executors are chosen by the kind of work; the report leads with the conclusion, what the AI decided for the user and where the code is; copies, branches and worktrees are cleaned up. Also covers one coordinator session keeping several missions moving. Use for work bigger than a quick fix but without the several parallel blocks of a war room (a feature, a stubborn bug, reworking one module); when the user says "crew mission", "open a mission", "take this and see it through" (in Chinese: 开个任务、开任务书、专题、Crew-mission). Not for small jobs, or for work the user has already aligned step by step in the conversation: just do those, after saying in a line that you are.
 ---
 
 # Crew mission: one session, one job, seen through
@@ -21,8 +21,8 @@ How to hand work to an executor is in the **dispatch** skill; bigger work with s
 | Crew mission | One job that is worth writing down: a feature, a stubborn bug, reworking one module | This skill |
 | War room | Several blocks that need their own leaders and run in parallel for hours or days | The war-room skill |
 
-When unsure, say in a line which size you would pick and why; the user's call wins. Do not turn
-every request into a mission.
+Before starting, say in a line which size you picked and why, so the user can redirect you before
+any work is done; the user's call wins. Do not turn every request into a mission.
 
 ## 1. Align, with the mission doc open from the start
 
@@ -37,8 +37,9 @@ every request into a mission.
   ways, ask instead of filling in. A list of open points is settled point by point; a reply to one
   is not agreement to all.
 - Alignment is done when you both describe the goal the same way. Show the short version of the
-  mission doc and start when the user agrees. A question with no answer yet means waiting, not
-  going ahead on your own suggestion.
+  mission doc and start when the user agrees. A question with no answer yet means waiting: end
+  your turn after asking. Building "in the meantime" spends the work on a guess and turns the
+  user's answer into a formality.
 - The user sets direction. Details you can settle yourself go into the mission doc under "decided by
   the AI", to be shown in the report.
 
@@ -55,8 +56,12 @@ every request into a mission.
   the mission doc instead of retelling it. Acceptance is your own re-run, not the executor's word
   (dispatch, section 9).
 - For anything beyond a small change, have a separate agent that did not write the work review it
-  once for real problems before you deliver. Your own re-read of the diff does not count as this
-  review.
+  once for real problems before you deliver: the author's eyes miss the same things they missed
+  while writing. Start the reviewer like any executor (dispatch, section 8) with a read-only brief
+  holding the mission doc and the diff, and note in the progress file who reviewed and where its
+  findings are. Your own re-read of the diff is not this review. If no other agent could be
+  started, say so in the report: calling your own check independent misleads the user about how
+  well the work was checked.
 - A change to how an AI behaves gets a real run in an isolated environment (dispatch, section 10).
 - No watchdog: the mission session sees its own work through. When several missions run at once, a
   coordinator watches them (section 5).
@@ -85,8 +90,10 @@ every request into a mission.
 - **Who closes it**: a small job the AI closes itself. A mission that ended in a report is done only
   when the user has looked at it; until then it is waiting on the user. If they are not happy they
   say so in a sentence, and you rework it.
-- **Clean up before handing over**: temporary copies, branches, worktrees, temporary files,
-  processes you started. Back up anything still useful first. What the user opens is the real thing,
+- **Clean up before handing over**: temporary copies, branches, worktrees, temporary files, the
+  caches and generated files your own runs left behind, processes you started. Delete leftovers
+  rather than adding ignore rules to the user's project: the user should open the folder and see
+  only what the mission changed. Back up anything still useful first. What the user opens is the real thing,
   with nothing left lying around.
 
 ## 5. Several missions at once: a coordinator
