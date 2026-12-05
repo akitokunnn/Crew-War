@@ -68,7 +68,7 @@ No "should" or "probably": write "not measured" and why.
 N. **Out of scope**: <...>
 
 ## Coding requirements
-<paste the block from SKILL.md section 6>
+<paste references/working-principles.md and the block from SKILL.md section 6>
 - No commit or push; no starting or stopping services; no production data `<name>` (fixtures the
   test creates and deletes itself are fine); no new dependencies.
 - <project red lines, or "follow AGENTS.md section <n>">

@@ -1,6 +1,6 @@
 ---
 name: war-room
-description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with committed code, temporary copies cleaned up, and a report written for this task. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents" (in Chinese: 作战室、规划书、下发会话、并行施工).
+description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with committed code, temporary copies cleaned up, and a report written for this task. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents" (in Chinese: 作战室、规划书、下发会话、并行施工). One job that needs no team is a crew mission instead.
 ---
 
 # War room: big work, user at both ends
@@ -10,18 +10,19 @@ not do the long work yourself, and the user can always reach you.
 
 The user's and the project's own rules come first (CLAUDE.md, AGENTS.md, memory, personal notes).
 How to hand work to an executor (briefs, launching, acceptance, drift) is in the **dispatch** skill;
-this skill does not repeat it.
+the mission doc, progress file, git handling, report and clean-up are in the **crew-mission** skill.
+This skill does not repeat them; it adds what a team needs on top.
 
 ## 0. Pick the size first
 
 | Size | How long | How |
 |---|---|---|
 | Just do it | seconds to minutes | Answer yourself, or have a helper look something up. No documents, no sessions |
-| Task | minutes to hours | Write the core document, dispatch executors, add a reviewer. No leaders |
+| Crew mission | one job, minutes to hours | One session sees it through: the crew-mission skill. No leaders, no watchdog |
 | War room | hours to days, several blocks | The full flow below |
 
-Ask yourself honestly whether it needs several leaders. If not, suggest running it as a task; if the
-user still wants a war room, run one.
+Ask yourself honestly whether it needs several leaders. If not, suggest running it as a crew
+mission; if the user still wants a war room, run one.
 
 ## 1. Roles
 
@@ -44,7 +45,8 @@ strongest. Follow what the user says about tiers and speed; ask when unsure.
 1. **Project compass**: what the project is, who it is for, what "good" means, long-term
    constraints, how code is written here. Lives in the project's docs, rarely changes, owned by the
    user. If there is none, draft it from the user's own words and let them correct it.
-2. **Core document** (for this piece of work, at the top of the plan):
+2. **Core document** (for this piece of work, at the top of the plan; the same shape as a crew
+   mission's mission doc, opened during alignment and kept current):
    - what we are making, in the user's words;
    - how good is good enough;
    - real usage and constraints specific to this work (ask at the start; do not let agents invent
@@ -63,14 +65,13 @@ See [references/documents.md](references/documents.md) for skeletons.
 
 ## 3. Alignment at the start
 
-- **War room**: question the user one question at a time, each with your suggested answer, until you
-  both describe the goal the same way. Show a short version of the core document; start only after
-  the user agrees. Big UI changes get a prototype or sketch first.
-- **Task**: if the intent is clear, write the core document, start, and show it. If a wrong guess
-  would mean redoing the work, ask only those questions first. For simple-sounding but tricky or
-  exploratory requests, ask one or two light questions with default answers and follow the user's lead.
-- The user sets direction; details are settled between you and the other agents and written into
-  "what the AI decided for you".
+Align as a crew mission does (crew-mission, section 1): the core document is open from the first
+message and updated as you talk; ask whatever you need, one question at a time, each with your
+suggested answer, until you both describe the goal the same way. Show a short version of the core
+document; start only after the user agrees. Big UI changes get a prototype or sketch first.
+
+The user sets direction; details are settled between you and the other agents and written into
+"what the AI decided for you".
 
 ## 4. The plan
 
@@ -114,14 +115,16 @@ unsure, do one thing fewer and do the rest well.
 - **Red lines**: real data, real running instances, stopping only your own processes, not disturbing
   the user's desktop, tests leaving no trace in the user's real environment. The concrete "how" for a
   given project belongs in that project's own notes, not here.
-- A change to how an AI behaves gets one real run with a real model in an isolated environment.
+- A change to how an AI behaves gets one real run in an isolated environment (dispatch, section 10).
 - **The reviewer** looks only for real problems: the feature does not do what was asked, an error the
   real scenario will hit, a correct implementation misjudged. It has a round limit, and a re-review
   checks only the previous round's must-fix items. Contrived adversarial cases that no real use
   would produce are recorded as known limitations, not chased round after round.
-- **Involve the user in only five cases**, and pause only the affected block: agents cannot agree;
-  something irreversible; spending money; anything facing the outside world; reversing a direction
-  the user set. Decide everything else and record it under "what the AI decided for you".
+- **Once aligned, involve the user in only five cases**, and pause only the affected block: agents
+  cannot agree in a way that affects the result; something irreversible; spending money; anything
+  facing the outside world; reversing a direction the user set. Decide everything else and record
+  it under "what the AI decided for you". This applies to a war room and to any aligned work that is
+  being carried out; while still aligning, ask whatever you need.
 - **Run straight through**: leaders report only when done, when a decision is needed, or when they
   cannot fix something. The lead stays quiet when there is nothing to say and does not relay the
   process to the user.
@@ -148,19 +151,16 @@ unsure, do one thing fewer and do the rest well.
   tell what happened, entry points it cannot find, inconsistent names, waits after a click, and
   panels that disturb the main window.
 - **Benchmark**: if the project has one, run it when the user said to and compare with the last version.
-- **Git**: merge into the branch the project uses for integration; if there is no rule, ask. Push,
-  merge to the main branch or release only when the user says so. Remove every temporary copy and branch before finishing; back up
-  anything useful first.
-- **Report**:
-  - designed for this task, not a template; worth looking at;
-  - prepared from the start: decide at the beginning how the user will see the result, collect
-    evidence along the way, have whoever knows the work best write it;
+- **Git, report, hand-test list, clean-up and who closes the work**: as in a crew mission
+  (crew-mission, sections 3 and 4). A war room has one branch per block; blocks merge into one
+  integration branch, and every block branch, worktree and temporary copy is gone before the report.
+- **On top of that, for a war room's report**:
+  - prepare it from the start: decide at the beginning how the user will see the result, have the
+    narrator collect evidence along the way, have whoever knows the work best write it;
   - critique it before sending: does the first screen give the conclusion? what will the user ask?
     is "what the AI decided for you" visible? are next steps and the code location clear?
-  - only a few things the user should try by hand (three to five). If the user has no time to try
-    them, the lead walks those paths on a real device and records short clips and screenshots as
-    evidence, one point per clip, stating any simulation used;
-  - the last line says where the code is.
+  - if the user has no time to try things by hand, the lead walks those paths on a real device and
+    records short clips and screenshots as evidence, one point per clip, stating any simulation used.
 - Turn the user's follow-up questions and complaints about the report into principles for the next one.
 
 ## 8. Discipline

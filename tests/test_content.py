@@ -38,7 +38,7 @@ def frontmatter(text: str) -> dict:
 class TestSkills(unittest.TestCase):
     def test_each_skill_has_valid_frontmatter(self):
         skills = [d for d in SKILLS.iterdir() if d.is_dir()]
-        self.assertEqual(sorted(d.name for d in skills), ["dispatch", "war-room"])
+        self.assertEqual(sorted(d.name for d in skills), ["crew-mission", "dispatch", "war-room"])
         for d in skills:
             with self.subTest(skill=d.name):
                 fm = frontmatter((d / "SKILL.md").read_text(encoding="utf-8"))
@@ -62,6 +62,18 @@ class TestSkills(unittest.TestCase):
         text = (SKILLS / "war-room" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("dispatch", text)
         self.assertNotIn("run_codex.py", text)
+
+    def test_crew_mission_points_to_the_other_skills_instead_of_repeating_them(self):
+        text = (SKILLS / "crew-mission" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("dispatch", text)
+        self.assertIn("war-room", text)
+        self.assertNotIn("run_codex.py", text)
+        self.assertNotIn("watchdog.sh", text)
+
+    def test_executor_briefs_get_the_working_principles(self):
+        ref = SKILLS / "dispatch" / "references" / "working-principles.md"
+        self.assertIn("andrej-karpathy-skills", ref.read_text(encoding="utf-8"))
+        self.assertIn("working-principles.md", (SKILLS / "dispatch" / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_every_executor_has_a_reference_and_a_launcher(self):
         for name, ref in (("codex", "codex"), ("gemini", "gemini"), ("claude", "claude-code")):

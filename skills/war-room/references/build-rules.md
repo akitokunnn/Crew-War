@@ -2,8 +2,8 @@
 
 A leader copies this into the batch folder, fills in the `<...>` parts and adds the project's own
 pitfalls at the end. Every build brief then starts with "Read and follow `<path>/build-rules.md`".
-The coding requirements and error-handling principles themselves are in the dispatch skill; paste
-them in rather than rewriting them.
+The working principles, coding requirements and error-handling principles themselves are in the
+dispatch skill; paste them in rather than rewriting them.
 
 ---
 
@@ -16,12 +16,12 @@ them in rather than rewriting them.
 
 ## How to build
 
-- Look for something to reuse before writing new code.
-- One implementation per concern; no second copy "for this case".
-- No monoliths: split by responsibility, follow the existing module boundaries.
-- When a new path replaces an old one, delete the old one entirely and list what you deleted.
-- Update the module's documentation in the same change.
+- Working principles (think first, simplest thing, surgical changes, goal-driven, modular):
+  <pasted from the dispatch skill's references/working-principles.md>.
 - Coding requirements and error-handling principles: <pasted from the dispatch skill>.
+- One implementation per concern; no second copy "for this case". Follow the existing module
+  boundaries.
+- Update the module's documentation in the same change.
 - Data models, storage formats, protocols and module boundaries change only as the plan's frozen
   interfaces say; anything beyond that, stop and report.
 - User-facing text is short and plain, without internal names. Each concept's display text (states,

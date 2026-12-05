@@ -17,17 +17,9 @@ one batch in a git-ignored folder such as `<tasks>/<batch>/`.
 
 ## Core document (top of the plan, one per batch)
 
-```markdown
-## Core document
-
-### What we are making
-> <the user's words, quoted>
-
-### Good enough means
-### Real usage and constraints for this batch
-### How you will see it at the end
-### Decided by you / not wanted
-```
+The same shape as a crew mission's mission doc: see the crew-mission skill's
+[references/mission-files.md](../../crew-mission/references/mission-files.md). Open it during
+alignment and keep it current.
 
 ## The user's words (`<tasks>/<batch>/users-words.md`)
 
@@ -53,11 +45,11 @@ Append only, numbered. Only cross-block matters go here. Refer to entries by num
 ## Progress log (`<tasks>/<batch>/progress.md`)
 
 ```markdown
-| When | Block | Done | Next |
+| Block | Stage | Finished | Output |
 |---|---|---|---|
 ```
 
-One line per step, append only. It is what the watchdog's "last change" points to, and the raw
+A crew mission's progress file with a Block column. One line per finished stage, append only. It is what the watchdog's "last change" points to, and the raw
 material for the report.
 
 ## Plan (`<tasks>/<batch>/plan.md`)

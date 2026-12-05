@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers who gets which job, how to write the brief, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it" (in Chinese: 派活、任务书、交给 Codex / Gemini); or when you need a wide read of code or logs and only want the conclusion.
+description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers who gets which job, how to write the brief, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it" (in Chinese: 派活、给执行方写任务书、交给 Codex / Gemini); or when you need a wide read of code or logs and only want the conclusion.
 ---
 
 # Dispatch: one dispatcher, several executors
@@ -133,7 +133,11 @@ Line numbers from an earlier survey are starting points; tell the executor to re
 
 ## 6. Coding requirements (the default stance; paste into every build brief)
 
-These suit code whose callers you control. A library or service with outside users may need
+Paste two blocks: the working principles in
+[references/working-principles.md](references/working-principles.md) (think first, simplest thing,
+surgical changes, goal-driven, modular), and the requirements below.
+
+The requirements suit code whose callers you control. A library or service with outside users may need
 compatibility layers or configuration switches on purpose: confirm the stance with the user for a
 new project and record it in the project's rules.
 
@@ -236,9 +240,12 @@ user to close programs that lock files the executor must rebuild.
 - Anything that would otherwise write into the user's real environment (session history, app
   state, config) gets a temporary home or config directory. Copy in only the credential file it
   needs, and delete the copy afterwards.
-- A change that alters how an AI behaves (a prompt, a tool, a workflow) gets one real run with a
-  real model in such an isolated environment after the automated tests. Report the model used,
-  what the AI actually did, and where it differed from what you expected.
+- A change that alters how an AI behaves (a prompt, a tool, a workflow, a skill) gets one real run
+  in such an isolated environment after the automated tests: a temporary home and work folder, and
+  the CLI's own config folder pointed somewhere temporary. A cheap model is enough for most runs;
+  use a mid-tier one when the behaviour is hard and a cheap model would only show its own limits.
+  Take the models from the user's settings rather than pinning names. Report the model used, what
+  the AI actually did, and where it differed from what you expected.
 
 ## 11. Setting up a new project
 
