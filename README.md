@@ -32,7 +32,7 @@ server and no framework to run.
 
 | Skill | What it is for |
 |---|---|
-| [`crew-mission`](skills/crew-mission/SKILL.md) | One job, one session, seen through: align, build, check, report, clean up |
+| [`crew-mission`](skills/crew-mission/SKILL.md) | One job, one session, seen through: align, build, check, hand over, wrap up after you approve |
 | [`war-room`](skills/war-room/SKILL.md) | Big work split into blocks that run in parallel, with a reviewer and a watchdog |
 | [`dispatch`](skills/dispatch/SKILL.md) | Hand work to Codex, Gemini CLI or Claude Code as an executor, and accept it only after re-running it |
 
@@ -73,7 +73,7 @@ or [Claude Code](https://code.claude.com/docs).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/tiers-dark.svg">
-    <img src="docs/images/tiers-light.svg" width="900" alt="Three sizes of work. Just do it: a question, a small fix, or work already aligned step by step. Crew mission: one job worth writing down; align with a mission doc, build, check, deliver, clean up. War room: several blocks in parallel; align, plan, a leader per block, reviewer and watchdog, final review. Dispatch serves both crew missions and war rooms.">
+    <img src="docs/images/tiers-light.svg" width="900" alt="Three sizes of work. Just do it: a question, a small fix, or work already aligned step by step. Crew mission: one job worth writing down; align with a mission doc, build, check, hand over unmerged, wrap up after you approve. War room: several blocks in parallel; align, plan, a leader per block, reviewer and watchdog, final review. Dispatch serves both crew missions and war rooms.">
   </picture>
 </p>
 
@@ -81,8 +81,8 @@ The agent picks the size first and tells you which in a line; your call wins.
 
 | Size | Pick it when | What you do |
 |---|---|---|
-| **Just do it** | A question, a small fix, or work you have already aligned with the agent bit by bit in the conversation | Ask; read the answer |
-| **Crew mission** | One job worth writing down: a feature, a stubborn bug, reworking one module | Align at the start; look at the report at the end |
+| **Just do it** | A question, a small fix, or work you have already aligned with the agent bit by bit in the conversation | Ask; read the result: what was done, whether it is fixed and tested, whether it is finished |
+| **Crew mission** | One job worth writing down: a feature, a stubborn bug, reworking one module | Align at the start; try it and approve it at the end |
 | **War room** | Several blocks that need their own leaders and run in parallel for hours or days | The same; in between, asked only in five cases |
 
 ## The skills
@@ -95,16 +95,21 @@ what is not wanted. It asks whatever it needs, each question with a suggested an
 describe the goal the same way, and starts when you agree.
 
 Then it runs straight through. A **progress file** records when each stage finished and what it
-produced. Long work goes to executors through `dispatch`, chosen by the kind of work. The session
+produced. Long work goes to executors, chosen by the kind of work: through the app's own
+workers if the app you use has them, otherwise through `dispatch`. The session
 re-runs everything itself and has an independent agent review anything beyond a small change.
 
-At the end you get a **report** written for this job: the conclusion first, what the AI decided for
-you, how it was tested, and where the code is in one sentence. The hand-test list holds only what
-the AI could not test itself, ideally with a build you can try right away. Git stays out of your
-way: one branch per mission, committed, merged (into the main branch too, locally) and cleaned up by
-the AI once its checks and an independent review pass; only pushing and releasing wait for your
-word. The mission is done when you have looked at the report; that does not hold up the merge, and
-if you are not happy it keeps going with new commits.
+When the checks are done (its own tests, the independent review, a real-AI run if AI behaviour
+changed) it hands the work over as it is, unmerged, with a **report** written for this job: the
+conclusion first, what the AI decided for you, how it was tested, and where to open it to try it
+right now. The hand-test list holds only what the AI could not test itself, ideally with a build
+you can try right away. Only you close a mission: if you are not happy, say so in a sentence and it
+keeps working. Once you approve, it wraps up on its own: merges, pushes, removes the branch or
+worktree and temporary files, and tells you it is done.
+
+Git stays out of your way. You see three states: in progress, waiting for you to check, done; no
+branch names or commit ids unless you ask. A small job is simpler still: the agent merges and pushes
+it itself and tells you the result.
 
 Running several missions at once? One main session can act as **coordinator**: you align with each
 mission session yourself; the coordinator then watches them to the end, nudges any that stall, and
@@ -127,8 +132,10 @@ results. An independent **reviewer** looks only for real problems, with a round 
 line** writes end-to-end tests from your usage paths without reading the implementation.
 
 Once aligned, you are asked only in five cases: the agents cannot agree, something is irreversible,
-it costs money, it faces the outside world, or it would reverse a direction you set. The rest is
-decided for you and listed in the report.
+it costs money, it faces the outside world (a release, a message; not the routine pushes), or it would reverse a
+direction you set. The rest is decided for you and listed in the report. After the final review the
+work is handed to you untouched; once you say it is fine, the lead merges, pushes and cleans up every
+block's branch and worktree.
 
 ### dispatch: executors whose "done" is checked
 
@@ -193,7 +200,7 @@ Add `--dry-run` to print the command without calling any AI.
 
 | You say | What happens |
 |---|---|
-| *"Add CSV export to the reports page. See it through, I'll look at the result."* | A crew mission: a few questions, a mission doc, then a report |
+| *"Add CSV export to the reports page. See it through, I'll look at the result."* | A crew mission: a few questions, a mission doc, then the work to try and a report |
 | *"Use the war room: shared lists in our to-do app, changes show up on the other phone within seconds, nothing typed offline is lost."* | A war room: alignment, a core document you agree on, leaders per block |
 | *"Dispatch this to Codex: rename `getUser` to `fetchUser` across the repo and run the tests."* | One brief, one executor run, re-checked before you hear "done" |
 
@@ -225,14 +232,16 @@ Whatever you set on first use. The rule of thumb: long, rigid work to a cheaper,
 or creative work to the strongest you have. No model names are pinned in the skills.
 
 **When is a job "done"?**
-A small job, when the agent finishes it. A crew mission or war room that ends in a report, when you
-have looked at the report. The work is already merged by then; if you are not happy, say so in a
-sentence and it keeps going with new commits.
+A small job, when the agent finishes it; it merges and pushes it itself. A crew mission or war room,
+only when you approve it. Until then the work waits, unmerged, where the report says you can try it;
+if you are not happy, say so in a sentence and it keeps going.
 
 **What happens to my git history?**
-One branch per job, committed and merged by the AI, into the main branch too, locally and without a
-pull request. Temporary branches, worktrees and copies are removed before you are handed the result.
-Only pushing to a remote and releasing happen when you say so.
+You do not have to look at it. In a large repository the default is one short-lived branch per job
+in your main working folder; a worktree only when code must change in parallel, kept in an ignored
+temporary folder inside the project. Uncommitted changes of yours are never switched away or
+touched. After you approve, the AI merges, pushes and removes everything the job left in git; it
+only tells you about branches or worktrees nobody can account for.
 
 **Does a change to an AI's behaviour get tested for real?**
 Yes. After the automated tests, it gets one real run with a cheap model (a mid-tier one when the

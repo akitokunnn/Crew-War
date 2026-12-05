@@ -1,6 +1,6 @@
 ---
 name: war-room
-description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with committed code, temporary copies cleaned up, and a report written for this task. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents" (in Chinese: 作战室、规划书、下发会话、并行施工). One job that needs no team is a crew mission instead.
+description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with a report written for this task for the user to check; once they approve, the AI merges, pushes and cleans up. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents" (in Chinese: 作战室、规划书、下发会话、并行施工). One job that needs no team is a crew mission instead.
 ---
 
 # War room: big work, user at both ends
@@ -10,14 +10,14 @@ not do the long work yourself, and the user can always reach you.
 
 The user's and the project's own rules come first (CLAUDE.md, AGENTS.md, memory, personal notes).
 How to hand work to an executor (briefs, launching, acceptance, drift) is in the **dispatch** skill;
-the mission doc, progress file, git handling, report and clean-up are in the **crew-mission** skill.
+the mission doc, progress file, git rules, report, handover and wrap-up are in the **crew-mission** skill.
 This skill does not repeat them; it adds what a team needs on top.
 
 ## 0. Pick the size first
 
 | Size | How long | How |
 |---|---|---|
-| Just do it | seconds to minutes | Answer yourself, or have a helper look something up. No documents, no sessions |
+| Just do it | seconds to minutes | Answer yourself, or have a helper look something up. No documents, no sessions; the AI closes it itself (crew-mission, section 0) |
 | Crew mission | one job, minutes to hours | One session sees it through: the crew-mission skill. No leaders, no watchdog |
 | War room | hours to days, several blocks | The full flow below |
 
@@ -84,7 +84,7 @@ The user sets direction; details are settled between you and the other agents an
 4. Work split: by usage path where possible, with no file owned by two blocks. **Run in parallel
    whatever can run in parallel**: serialize only on a real dependency (needing the other side's
    output, touching the same files). Independent packages inside one block each get their own
-   worktree and run at the same time. The longest line sets the delivery date: find it first, split
+   worktree (where worktrees go: crew-mission, section 3) and run at the same time. The longest line sets the delivery date: find it first, split
    it first, and split it again if it starts to drag.
 5. What the AI decided for you.
 6. Acceptance: every requirement maps to a check that can pass or fail.
@@ -123,7 +123,8 @@ unsure, do one thing fewer and do the rest well.
   would produce are recorded as known limitations, not chased round after round.
 - **Once aligned, involve the user in only five cases**, and pause only the affected block: agents
   cannot agree in a way that affects the result; something irreversible; spending money; anything
-  facing the outside world; reversing a direction the user set. Decide everything else and record
+  facing the outside world beyond the pushes the git rules already cover (a release, a message to
+  others); reversing a direction the user set. Decide everything else and record
   it under "what the AI decided for you". This applies to a war room and to any aligned work that is
   being carried out; while still aligning, ask whatever you need.
 - **Run straight through**: leaders report only when done, when a decision is needed, or when they
@@ -141,9 +142,10 @@ unsure, do one thing fewer and do the rest well.
 - A heartbeat wakes the lead every few hours even when everything looks busy, because a hung process
   can look busy forever.
 
-## 7. Merging, final review, wrap-up
+## 7. Integration, final review, handover, wrap-up
 
-- Merge blocks: keep what each side added; where the same spot has an old and a new way, keep the new.
+- Merge the blocks into one integration branch: keep what each side added; where the same spot has
+  an old and a new way, keep the new.
 - **Final review**: an agent that took no part walks the finished product through the core document
   from scratch, in the same environment the user has: if the user works in a desktop window, walk it
   in the desktop window, with data at real scale; a browser with test data does not count. For
@@ -152,16 +154,16 @@ unsure, do one thing fewer and do the rest well.
   tell what happened, entry points it cannot find, inconsistent names, waits after a click, and
   panels that disturb the main window.
 - **Benchmark**: if the project has one, run it when the user said to and compare with the last version.
-- **Git, report, hand-test list, clean-up and who closes the work**: as in a crew mission
-  (crew-mission, sections 3 and 4). A war room has one branch per block; the lead merges the blocks
-  into one integration branch and, once the final review passes, merges that into the branch the
-  user works from, the main branch included, locally and without asking. Every block branch,
-  worktree and temporary copy is gone before the report. Only pushing and releasing wait for the user.
+- **Git, report, hand-test list, handover and wrap-up**: as in a crew mission (crew-mission,
+  sections 3 and 4). After the final review, hand the work to the user and leave everything as it
+  is while they check it: no merging, no branch or worktree changes. Only the user closes a war room.
+  Once they say it is fine, run the whole wrap-up yourself: merge the integration branch, remove
+  every block branch and worktree, push, and tell them it is done.
 - **On top of that, for a war room's report**:
   - prepare it from the start: decide at the beginning how the user will see the result, have the
     narrator collect evidence along the way, have whoever knows the work best write it;
   - critique it before sending: does the first screen give the conclusion? what will the user ask?
-    is "what the AI decided for you" visible? are next steps and the code location clear?
+    is "what the AI decided for you" visible? are next steps and where to try it clear?
   - if the user has no time to try things by hand, the lead walks those paths on a real device and
     records short clips and screenshots as evidence, one point per clip, stating any simulation used.
 - Turn the user's follow-up questions and complaints about the report into principles for the next one.

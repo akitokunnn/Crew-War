@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
-<title>三档活</title><desc>按大小选。小事：一个问题、一处小改，或已经在对话里一点点对齐过的活；直接做、自己查、说一句改了什么。Crew-mission：一件值得写下来的事；对齐时就开任务文档，执行方干活并记进度，复核，交报告，清理。作战室：多块并行的大活；对齐、规划、每块一个 Leader、验收员和看门狗、终审和报告。dispatch 在后两档里把活派给 Codex、Gemini CLI 或 Claude Code。</desc>
+<title>三档活</title><desc>按大小选。小事：一个问题、一处小改，或已经在对话里一点点对齐过的活；直接做、自己查、合并推送、汇报结果。Crew-mission：一件值得写下来的事；对齐时就开任务文档，执行方干活并记进度，复核，原样交付和报告，你通过后收尾。作战室：多块并行的大活；对齐、规划、每块一个 Leader、验收员和看门狗、终审和报告，你通过后收尾。dispatch 在后两档里把活派给 Codex、Gemini CLI 或 Claude Code。</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker></defs>
 <path d="M60,40 L1140,40" fill="none" stroke="#8b949e" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="510" y="27" width="180" height="26" rx="4" fill="#0d1117"/>
@@ -25,8 +25,13 @@
 <text x="90" y="322" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">跑一遍、看一眼</text>
 <circle cx="66" cy="350" r="12" fill="#9198a1"/>
 <text x="66" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">3</text>
-<text x="90" y="351" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">说清改了什么</text>
-<text x="90" y="372" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">一两句话</text>
+<path d="M66,363 L66,387" stroke="#9198a1" stroke-opacity="0.45" stroke-width="1.6"/>
+<text x="90" y="351" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">合并并推送</text>
+<text x="90" y="372" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">不用问</text>
+<circle cx="66" cy="400" r="12" fill="#9198a1"/>
+<text x="66" y="405" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">4</text>
+<text x="90" y="401" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">汇报结果</text>
+<text x="90" y="422" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">修好没、测得怎样、做完没</text>
 <path d="M50,500 L370,500" stroke="#9198a1" stroke-opacity="0.35" stroke-width="1.2"/>
 <text x="54" y="528" text-anchor="start" font-size="15.5" font-weight="600" fill="#bc8cff">你：提问，看回答</text>
 <rect x="420" y="84" width="360" height="486" rx="14" fill="#4493f828" stroke="#4493f8" stroke-width="1.6"/>
@@ -55,14 +60,14 @@
 <text x="456" y="405" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">4</text>
 <path d="M456,413 L456,437" stroke="#4493f8" stroke-opacity="0.45" stroke-width="1.6"/>
 <text x="480" y="401" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">交付</text>
-<text x="480" y="422" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">报告 · 只列 AI 测不了的</text>
+<text x="480" y="422" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">报告 · 原样可试，先不合并</text>
 <circle cx="456" cy="450" r="12" fill="#4493f8"/>
 <text x="456" y="455" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">5</text>
-<text x="480" y="451" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">清理</text>
-<text x="480" y="472" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">分支、worktree、副本</text>
+<text x="480" y="451" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">收尾</text>
+<text x="480" y="472" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">你通过后：合并、推送、清理</text>
 <path d="M440,500 L760,500" stroke="#4493f8" stroke-opacity="0.35" stroke-width="1.2"/>
 <text x="444" y="528" text-anchor="start" font-size="15.5" font-weight="600" fill="#bc8cff">你：开头对齐，</text>
-<text x="444" y="550" text-anchor="start" font-size="15.5" font-weight="400" fill="#bc8cff">结尾看报告</text>
+<text x="444" y="550" text-anchor="start" font-size="15.5" font-weight="400" fill="#bc8cff">结尾试用并点通过</text>
 <rect x="810" y="84" width="360" height="486" rx="14" fill="#3fb95028" stroke="#3fb950" stroke-width="1.6"/>
 <text x="834" y="124" text-anchor="start" font-size="22" font-weight="700" fill="#3fb950">作战室</text>
 <text x="1146" y="124" text-anchor="end" font-size="14" font-weight="600" fill="#9198a1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">war-room</text>
@@ -93,7 +98,7 @@
 <circle cx="846" cy="450" r="12" fill="#3fb950"/>
 <text x="846" y="455" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">5</text>
 <text x="870" y="451" text-anchor="start" font-size="16" font-weight="700" fill="#e6edf3">收工</text>
-<text x="870" y="472" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">合并 · 终审 · 报告</text>
+<text x="870" y="472" text-anchor="start" font-size="14" font-weight="400" fill="#9198a1">终审 · 报告 · 你通过后收尾</text>
 <path d="M830,500 L1150,500" stroke="#3fb950" stroke-opacity="0.35" stroke-width="1.2"/>
 <text x="834" y="528" text-anchor="start" font-size="15.5" font-weight="600" fill="#bc8cff">你：只在开头和结尾；</text>
 <text x="834" y="550" text-anchor="start" font-size="15.5" font-weight="400" fill="#bc8cff">中间只有五种情况找你</text>

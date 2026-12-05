@@ -41,6 +41,7 @@ must not drift from>
 | Build | <date time> | commit `<hash>` on `<branch>` |
 | Review | | |
 | Report | | |
+| Wrap-up (after the user approves) | | |
 ```
 
 Plan the stages at the start; fill in a row when a stage finishes. Add a stage when the work turns

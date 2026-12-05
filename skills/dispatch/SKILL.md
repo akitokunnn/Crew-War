@@ -11,6 +11,10 @@ brief, and accept or reject the result. An **executor** is another AI CLI that d
 from a written brief and reports back. The executor's report is a claim; your own re-run is the
 evidence.
 
+If the app you work in has its own way to start workers or sub-sessions, the calling skill may
+prefer it; this skill's launchers are for working with the coding CLIs directly. The brief,
+acceptance and drift rules below apply either way.
+
 The user does not need to be present. You work from what the main session already aligned with them
 (a crew mission's mission doc, a war room's core document and plan). What you and the executors
 cannot settle from those, you ask the main session, not the user; the main session decides whether
@@ -98,7 +102,8 @@ the conclusion) and a length cap. **Before using the result, open two or three o
 important findings yourself.** If one does not match, send the whole read back or narrow it.
 
 Reads and builds can run in parallel only when the build does not touch the files being read;
-otherwise read from a snapshot (`git worktree add --detach <ignored-dir>/<name> <commit>`).
+otherwise read from a snapshot (`git worktree add --detach <ignored-dir>/<name> <commit>`, in the
+place crew-mission section 3 gives for worktrees, removed when the read is done).
 
 ## 4. The life of one request
 

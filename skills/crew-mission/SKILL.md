@@ -1,13 +1,13 @@
 ---
 name: crew-mission
-description: Run one medium piece of work in a session of its own, from alignment to a report the user has looked at. A mission doc is opened during alignment and kept current (vision, main line, what is decided, what is not wanted); the user is asked whatever is needed, with suggestions, until both describe the goal the same way; a progress file records each stage; executors are chosen by the kind of work; the report leads with the conclusion, what the AI decided for the user and where the code is; copies, branches and worktrees are cleaned up. Also covers one coordinator session keeping several missions moving. Use for work bigger than a quick fix but without the several parallel blocks of a war room (a feature, a stubborn bug, reworking one module); when the user says "crew mission", "open a mission", "take this and see it through" (in Chinese: 开个任务、开任务书、专题、Crew-mission). Not for small jobs, or for work the user has already aligned step by step in the conversation: just do those, after saying in a line that you are.
+description: Run one medium piece of work in a session of its own, from alignment until the user approves it. A mission doc is opened during alignment and kept current (vision, main line, decided, not wanted); the user is asked whatever is needed, with suggestions; a progress file records each stage; executors are chosen by the kind of work; checked work is handed over untouched on its branch or worktree with a report that leads with the conclusion; after the user approves, the AI merges, pushes and cleans up. Also covers a coordinator for several missions and the git rules all sizes share. Use for work bigger than a quick fix but without the parallel blocks of a war room (a feature, a stubborn bug, reworking one module); when the user says "crew mission", "open a mission", "take this and see it through" (in Chinese: 开个任务、开任务书、专题、Crew-mission). Not for small jobs, or work already aligned step by step in the conversation: just do those, after saying in a line that you are.
 ---
 
 # Crew mission: one session, one job, seen through
 
 You are the **mission session**: one session owns one piece of work. The user aligns with you, then
-leaves it to you until the report. You do the thinking, the judging and the talking; long work goes
-to executors.
+leaves it to you until the handover. You do the thinking, the judging and the talking; long work
+goes to executors.
 
 The user's and the project's own rules come first (CLAUDE.md, AGENTS.md, memory, personal notes).
 How to hand work to an executor is in the **dispatch** skill; bigger work with several blocks is the
@@ -17,12 +17,17 @@ How to hand work to an executor is in the **dispatch** skill; bigger work with s
 
 | Size | What it looks like | How |
 |---|---|---|
-| Just do it | A question, a small fix, or work the user has already aligned with you bit by bit in the conversation | Do it. No mission doc, no progress file |
+| Just do it | A question, a small fix (a file or two, documentation), or work the user has already aligned with you bit by bit in the conversation | Do it. No mission doc, no progress file |
 | Crew mission | One job that is worth writing down: a feature, a stubborn bug, reworking one module | This skill |
 | War room | Several blocks that need their own leaders and run in parallel for hours or days | The war-room skill |
 
 Before starting, say in a line which size you picked and why, so the user can redirect you before
 any work is done; the user's call wins. Do not turn every request into a mission.
+
+**A small job** is closed by the AI itself: when it is done and checked, commit it, merge and push
+it without asking (section 3 still applies). Report the result and the conclusion: what you did,
+what is fixed, how the tests came out, whether it is finished. Not a list of files or where the
+code is.
 
 ## 1. Align, with the mission doc open from the start
 
@@ -55,53 +60,71 @@ any work is done; the user's call wins. Do not turn every request into a mission
 - **Keep a progress file**: the stages planned at the start, and for each finished stage the time it
   finished and what it produced (a commit, a file, a screenshot). Anyone opening it sees at once
   where the work stands.
-- **Dispatch by the kind of work** (dispatch skill, section 2). Every brief quotes the vision from
-  the mission doc instead of retelling it. Acceptance is your own re-run, not the executor's word
-  (dispatch, section 9).
+- **Hand out work by its kind** (dispatch skill, section 2). If the app you are running in has its
+  own way to start workers or sub-sessions, prefer it, so the work stays visible where the user
+  already looks; the dispatch launchers are for working with the coding CLIs directly. Either way,
+  every brief quotes the vision from the mission doc instead of retelling it, and acceptance is your
+  own re-run, not the executor's word (dispatch, section 9).
 - For anything beyond a small change, have a separate agent that did not write the work review it
   once for real problems before you deliver: the author's eyes miss the same things they missed
-  while writing. Start the reviewer like any executor (dispatch, section 8) with a read-only brief
-  holding the mission doc and the diff, and note in the progress file who reviewed and where its
-  findings are. Your own re-read of the diff is not this review. If no other agent could be
-  started, say so in the report: calling your own check independent misleads the user about how
-  well the work was checked.
+  while writing. Start the reviewer like any executor with a read-only brief holding the mission doc
+  and the diff, and note in the progress file who reviewed and where its findings are. Your own
+  re-read of the diff is not this review. If no other agent could be started, say so in the report:
+  calling your own check independent misleads the user about how well the work was checked.
 - A change to how an AI behaves gets a real run in an isolated environment (dispatch, section 10).
 - No watchdog: the mission session sees its own work through. When several missions run at once, a
   coordinator watches them (section 5).
 
 ## 3. Git the user does not have to think about
 
-- One mission, one branch, owned by this mission only. Whether to work in a separate worktree is
-  your call; a worktree you open is one you remove.
-- You commit, merge and clean up: commit on the mission branch as stages finish. When your own
-  checks and the independent review (if the change needed one) have passed, merge it locally into the branch the user works
-  from (if that is the main branch, merge there too; no pull request needed) and delete the mission
-  branch. If it is unclear which branch that is, ask once and note it in the project.
-- Problems found later are fixed with new commits on top, not by rewriting what was merged.
-- Only pushing to a remote, and releasing or anything else that faces the outside world, waits until
-  the user says so.
+The user sees the state of the work, never the git behind it. These rules hold for every size,
+and the war-room skill uses them too.
 
-## 4. Deliver
+1. **The user sees three states**: in progress, waiting for you to check, done. Branch names and
+   commit ids stay out of what you tell the user unless they ask.
+2. **Branch first, worktree only when needed.** In a large repository the default is a branch in the
+   main working folder, one job after another. Read-only work needs no branch. Open a worktree only
+   when code must change in parallel; whether it is a branch or a worktree is the main session's
+   call. Worktrees go in a git-ignored temporary folder inside the project's main folder (for
+   example `Temp/worktrees/`), not in folders that individual tools keep for themselves. In a very
+   large repository a worktree may skip big asset folders it does not need (sparse checkout and the
+   like), again the main session's call.
+3. **Branches are short-lived**: a branch does not outlive its job. It is merged and deleted at
+   wrap-up.
+4. **Protect the user's changes before starting**: if the main working folder has changes the user
+   has not committed, do not switch branches or touch them; say so first.
+5. **Wrap-up removes everything the job left in git**: its branch, its worktree, its temporary
+   files. A worktree or branch that belongs to no job and whose origin is unclear is the only thing
+   to tell the user about.
 
+For a mission: commit on the mission's branch as stages finish. Until the user approves, the work
+stays on that branch or in that worktree exactly as delivered.
+
+**Parallel missions**: if one mission is delivered but not yet approved and the next one must change
+the same code, the next one gets its own worktree (the main session or the coordinator decides; when
+the overlap cannot be avoided, open the worktree).
+
+## 4. Deliver, then wrap up after approval
+
+- **Hand over when the checks are done**: your own tests, the independent review, and a real-AI run
+  if AI behaviour changed. Do not merge before handing over. Leave no caches, generated files or
+  processes from your own runs behind: the user should open the work and see only what the mission
+  changed.
 - **The report** is written for this mission, not from a template, and is worth looking at. The
   conclusion comes first, in plain words; pictures and before/after screenshots where they show
   more than text; secondary detail after. It always says:
   - what the AI decided for the user;
   - what was tested and how, with real numbers;
-  - where the code is, in one sentence (branch, commit, pushed or not, working tree clean or not).
+  - where to open it to try it right now (the folder, the build, the command), without git details.
 - **The hand-test list** holds only what the AI could not test itself: feel, everyday use, how a
   new feature fits the user's habits, an AI's behaviour in the user's own setup. Whatever was tested
   automatically stays off it. Where possible, hand over a build the user can try right away, so the
   checks happen while they use the new feature. When they test is up to them.
-- **Who closes it**: a small job the AI closes itself. A mission that ended in a report is done only
-  when the user has looked at it; until then it is waiting on the user. Looking at the report does
-  not hold up the merge: the work is already merged when the report goes out. If the user is not
-  happy they say so in a sentence, and you keep working on it as new commits.
-- **Clean up before handing over**: temporary copies, branches, worktrees, temporary files, the
-  caches and generated files your own runs left behind, processes you started. Delete leftovers
-  rather than adding ignore rules to the user's project: the user should open the folder and see
-  only what the mission changed. Back up anything still useful first. What the user opens is the real thing,
-  with nothing left lying around.
+- **Only the user closes a mission.** It is waiting for them until they approve it. If they are not
+  happy they say so in a sentence, and you keep working on the same branch or worktree.
+- **Wrap up once the user approves**, without asking again and without showing them the git steps:
+  merge into the branch the user works from, push, delete the mission's branch and worktree, remove
+  temporary files and copies (back up anything still useful first). Then tell the user it is done.
 
 ## 5. Several missions at once: a coordinator
 
@@ -114,8 +137,10 @@ When the user runs several missions in parallel, one main session can act as **c
   name. A blocker that survives repeated nudges goes to the user.
 - When a result comes back, the coordinator checks it against that mission's doc (does it do what
   was agreed, is the evidence there) and gives the user the short version.
-- It keeps one line per mission: the session, the branch or worktree, the current stage, where the
-  report is.
+- It decides when a new mission needs its own worktree because a delivered one still waits for
+  approval on the same code (section 3).
+- It keeps one line per mission: its state for the user (in progress, waiting for you to check,
+  done), and for itself the session, branch or worktree, and where the report is.
 
 ## 6. Discipline
 

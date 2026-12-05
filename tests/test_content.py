@@ -83,10 +83,18 @@ class TestSkills(unittest.TestCase):
                 self.assertNotIn("one question at a time", text)
                 self.assertNotIn("一次问一个", text)
 
-    def test_only_pushing_and_releasing_wait_for_the_user(self):
-        text = (SKILLS / "crew-mission" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("if that is the main branch, merge there too", text)
-        self.assertNotIn("merging into the main branch", text)
+    def test_work_is_handed_over_unmerged_and_wrapped_up_after_approval(self):
+        mission = (SKILLS / "crew-mission" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Do not merge before handing over", mission)
+        self.assertIn("Only the user closes a mission", mission)
+        self.assertIn("Wrap up once the user approves", mission)
+        war_room = (SKILLS / "war-room" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Only the user closes a war room", war_room)
+        for path in [*SKILLS.rglob("*.md"), ROOT / "README.md"]:
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn("does not hold up the merge", text)
+                self.assertNotIn("Only pushing", text)
 
     def test_dispatch_settings_name_models_for_real_ai_runs(self):
         text = (SKILLS / "dispatch" / "SKILL.md").read_text(encoding="utf-8")
