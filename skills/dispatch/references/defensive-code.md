@@ -17,12 +17,12 @@ suggestion. Only three classes are allowed:
 - **K (keep)**: justified, already narrow, already recorded.
 
 **N and K must cite where the design says so** (a document section or the user's own words). Without
-a citation it leans to R; nobody guesses the original author's intent, and the user makes the final
-call on each item. The exception is a check that the
+a citation it leans to R; nobody guesses the original author's intent, and the main session makes the
+final call on each item from what was aligned with the user. The exception is a check that the
 project's stack notes list as "there for correctness" (see section 4): that is K, with the category
 named, even without a document.
 
-The user then decides, item by item. The build brief lists the items by number and the delivery
+The main session then decides, item by item. The build brief lists the items by number and the delivery
 reports each one as changed or not changed, with the reason.
 
 ## 2. Second pass: inefficiency caused by caution

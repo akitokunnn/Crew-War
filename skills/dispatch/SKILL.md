@@ -5,9 +5,16 @@ description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Cod
 
 # Dispatch: one dispatcher, several executors
 
-You are the **dispatcher**: you talk to the user, own every judgment call, write the brief, and
-accept or reject the result. An **executor** is another AI CLI that does bounded work from a
-written brief and reports back. The executor's report is a claim; your own re-run is the evidence.
+You are the **dispatcher**: the session that has understood the request, usually the main session
+that aligned with the user, or a leader working for it. You own every judgment call, write the
+brief, and accept or reject the result. An **executor** is another AI CLI that does bounded work
+from a written brief and reports back. The executor's report is a claim; your own re-run is the
+evidence.
+
+The user does not need to be present. You work from what the main session already aligned with them
+(a crew mission's mission doc, a war room's core document and plan). What you and the executors
+cannot settle from those, you ask the main session, not the user; the main session decides whether
+it is one of the few things that go back to the user.
 
 The user's and the project's own rules come first (CLAUDE.md, AGENTS.md, memory, personal notes).
 Where they disagree with this skill about confirmations, commits, pushes or sign-offs, follow them.
@@ -17,7 +24,8 @@ Brief and delivery templates are in [references/templates.md](references/templat
 
 ## 0. First use on this computer
 
-Your settings for this skill live in `~/.crew-war/dispatch.md`. Read it before every dispatch.
+This is the one part of the skill that talks to the user directly: it sets up the computer, not a
+task. Your settings for this skill live in `~/.crew-war/dispatch.md`. Read it before every dispatch.
 If it does not exist, set it up before the first launch:
 
 1. Run `python <skill-dir>/scripts/detect.py` and show the user, in a few lines, which executor CLIs
@@ -31,6 +39,8 @@ If it does not exist, set it up before the first launch:
    - **Models**: for each kind of job (long rigid work, hard or creative work, visual review) which
      executor, model and reasoning effort to use by default, and whether premium or "fast" service
      tiers may ever be used.
+   - **Real-AI runs**: one cheap model and one mid-tier model for trial runs of changes to how an
+     AI behaves (section 10), and what to use instead when that executor is unavailable.
    - **Red lines**: what executors must never touch on this computer: real data folders, running
      instances, accounts, programs to close before a build.
 3. Write the answers to `~/.crew-war/dispatch.md` as short Markdown sections (Executors,
@@ -50,7 +60,7 @@ not say. Ask again only when the file is missing or the user wants to change it.
 
 | Role | Does | Does not |
 |---|---|---|
-| Dispatcher (you) | Understand the request, split it, decide order and scope, record the user's decisions, write briefs, launch, re-run and accept, commit | Make business decisions for the user; accept an executor's word as proof |
+| Dispatcher (you) | Work from the aligned request and documents, split the work, decide order and scope, record decisions, write briefs, launch, re-run and accept, commit | Ask the user about the task (ask the main session); change what the user decided; accept an executor's word as proof |
 | Executor | Read widely and summarize with `file:line` evidence; or build from a brief: edit code, write tests, run builds and tests, write a delivery note | Commit or push; start or stop production services; touch production data; add dependencies; change architecture contracts; decide business rules |
 
 Splitting, ordering, scope and the acceptance bar stay with the dispatcher. An executor that finds
@@ -67,17 +77,17 @@ Pick by the work, not by habit, and say which you picked and why.
   strongest model you have, with more reasoning effort.
 - **Visual review** (judging screenshots for layout and taste) suits an executor with strong vision,
   in a fresh one-off session per review.
-- Keep understanding, judgment and talking to the user for yourself. The user should never have to
-  read an executor's raw output; they get your short summary.
+- Keep understanding and judgment for yourself. Nobody should have to read an executor's raw
+  output: whoever you report to gets your short summary.
 - Do not switch on premium or "fast" service tiers unless the user asked. Background work
   multiplies cost quietly.
 - Start from the models in the user's settings file (section 0). Do not pin a model or effort level
-  in a project's long-lived rules; choose per task by difficulty, and when unsure, ask.
+  in a project's long-lived rules; choose per task by difficulty.
 
 ## 3. Reading: what you read and what you delegate
 
 Your context is for judgment. Read yourself what a decision depends on: entry points, the key call
-chain, the interface you will change and its direct callers, files the user named.
+chain, the interface you will change and its direct callers, files the aligned documents name.
 
 Delegate a read when it clearly spans more than a handful of files, or when you only need the
 conclusion: "list every place that does X", long logs, large specs, third-party source.
@@ -92,24 +102,24 @@ otherwise read from a snapshot (`git worktree add --detach <ignored-dir>/<name> 
 
 ## 4. The life of one request
 
-1. Read the key parts; delegate the wide reads.
-2. Explain the current state to the user as a business flow with an example ("at step 3 the order
-   is saved before payment is confirmed"), with code names only as secondary pointers. Users who see
-   the flow often propose the structural fix themselves.
-3. Offer options with a recommendation; the user decides.
+1. Start from the aligned request: the mission doc or core document, the plan, and the user's
+   decisions recorded there. Quote them; do not ask the user again.
+2. Read the key parts; delegate the wide reads.
+3. Where the code leaves a real choice, pick with a reason and record it as decided by the AI. If a
+   choice would change what the user agreed, or you cannot tell, ask the main session.
 4. For risky or tangled changes, run a read-only survey first and spot-check it.
-5. Write the plan, recording each user decision with its date, then the build brief.
+5. Write the plan, recording each decision with who made it and when, then the build brief.
 6. Launch; wait for the completion notice.
 7. Accept (section 8) or send back (section 9). Commit only this task's files.
 
-User decisions are written down where they will be read again (the plan, the brief, the commit
+Decisions are written down where they will be read again (the plan, the brief, the commit
 message), never left only in chat. Tasks that touch the same files or the same chain run one after
 another, not in parallel. What cannot be measured is written as "not measured" with the reason.
 
 ## 5. Writing the brief
 
-Keep briefs and outputs in a git-ignored task folder inside the project (check `.gitignore`; ask if
-there is none). Name files by what they are about (`checkout-retry_brief.md`), not by number; a
+Keep briefs and outputs in a git-ignored task folder inside the project (check `.gitignore`; ask the
+main session if there is none). Name files by what they are about (`checkout-retry_brief.md`), not by number; a
 second round adds "round 2" to the name.
 
 Every brief carries:
@@ -138,8 +148,8 @@ Paste two blocks: the working principles in
 surgical changes, goal-driven, modular), and the requirements below.
 
 The requirements suit code whose callers you control. A library or service with outside users may need
-compatibility layers or configuration switches on purpose: confirm the stance with the user for a
-new project and record it in the project's rules.
+compatibility layers or configuration switches on purpose: take the stance from the project's
+rules; for a new project the main session settles it once and records it there.
 
 ```
 - No defensive code: no silent fallbacks (quietly returning empty, a default, or early on error),
@@ -160,7 +170,7 @@ Coding agents add defensive code by instinct; look for it specifically when read
 Which checks look defensive but are there for correctness is project knowledge: keep a short note
 per stack (see [references/defensive-code.md](references/defensive-code.md)).
 
-## 7. Error-handling principles (the default stance; confirm with the user for a new project)
+## 7. Error-handling principles (the default stance; the project's rules can say otherwise)
 
 1. **An error before the main result is produced fails the run, with the real cause.** No
    "carry on without the missing piece". The only allowed degradation is one the design names,
@@ -202,14 +212,15 @@ python <skill-dir>/scripts/run_claude.py --task <brief.md> [--mode read|write|fu
 
 Run launchers as background shell jobs with a generous timeout, then wait for the completion
 notice. Do
-not poll the log or sleep in a loop; look once if the user asks how it is going. If your client has
+not poll the log or sleep in a loop; look once if someone asks how it is going. If your client has
 no background completion notice, run the launcher in the foreground with a long timeout, or check
 once per turn whether it is still running (the war-room watchdog's `--once` mode does this). Give the
 background job a description that names the executor and the task, so a list of running jobs reads
 at a glance.
 
-Before launching: note `git status` (so you can tell this task's changes from others'), and ask the
-user to close programs that lock files the executor must rebuild.
+Before launching: note `git status` (so you can tell this task's changes from others'), and make
+sure programs that lock files the executor must rebuild are closed (the project's notes say which;
+if one is open and it is not yours, ask the main session).
 
 ## 9. Acceptance, correction, sending back
 
@@ -244,17 +255,18 @@ user to close programs that lock files the executor must rebuild.
   in such an isolated environment after the automated tests: a temporary home and work folder, and
   the CLI's own config folder pointed somewhere temporary. A cheap model is enough for most runs;
   use a mid-tier one when the behaviour is hard and a cheap model would only show its own limits.
-  Take the models from the user's settings rather than pinning names. Report the model used, what
+  Take both from the Real-AI runs item in the settings file (section 0) rather than pinning names. Report the model used, what
   the AI actually did, and where it differed from what you expected.
 
 ## 11. Setting up a new project
 
 1. The project's AGENTS.md (or equivalent) states build and test commands, red lines, read-only
-   areas and environment notes. Fill the gaps with the user first; briefs then cite it instead of
+   areas and environment notes. Fill the gaps first, through the main session; briefs then cite it instead of
    repeating it.
 2. Create the ignored task folder.
 3. Agree on which programs must be closed before a build.
-4. Confirm the error-handling principles with the user and record them in the project.
+4. Settle the error-handling principles once (the main session decides, with the user if it must)
+   and record them in the project.
 5. Smoke test each executor you will use: a read-only task such as "list the files in this folder".
    Check that non-ASCII text survives, that the completion notice arrives, that `_last.md` exists and
    that the working tree is unchanged.

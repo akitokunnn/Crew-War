@@ -116,7 +116,7 @@ No "should work".
 ## D. Plan `<tasks>/<topic>_plan.md`
 
 ```markdown
-# <Topic>: plan (decided by the user on <date> / awaiting decision)
+# <Topic>: plan (<date>)
 
 ## Current state
 <what the code does, verified how; contradictions found>
@@ -124,7 +124,7 @@ No "should work".
 ## Options
 1. A, recommended (why). B is possible but not chosen (cost; when we would switch to B).
 
-## User decisions (<date>)
+## Decisions (who decided, when)
 - ...
 - Order: <task X> before <task Y>, because ...
 ```
@@ -151,7 +151,7 @@ tried and why it failed (see drift.md).
 Follow the project's existing style (`git log`). Without one:
 
 ```
-<what changed>: <key behaviour change>; <what was removed> (decided by the user on <date>)
+<what changed>: <key behaviour change>; <what was removed> (decided by <the user / the AI> on <date>)
 
 <why; documents updated; tests added>
 ```

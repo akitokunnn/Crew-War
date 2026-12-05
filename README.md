@@ -91,8 +91,8 @@ The agent picks the size first and tells you which in a line; your call wins.
 
 You talk to one session. It opens a **mission doc** as soon as alignment starts and keeps it current
 while you talk: the vision in your words, the main line it must not drift from, what is decided and
-what is not wanted. It asks what it needs, one question at a time, each with a suggested answer, and
-starts when you agree.
+what is not wanted. It asks whatever it needs, each question with a suggested answer, until you both
+describe the goal the same way, and starts when you agree.
 
 Then it runs straight through. A **progress file** records when each stage finished and what it
 produced. Long work goes to executors through `dispatch`, chosen by the kind of work. The session
@@ -101,9 +101,10 @@ re-runs everything itself and has an independent agent review anything beyond a 
 At the end you get a **report** written for this job: the conclusion first, what the AI decided for
 you, how it was tested, and where the code is in one sentence. The hand-test list holds only what
 the AI could not test itself, ideally with a build you can try right away. Git stays out of your
-way: one branch per mission, committed, merged and cleaned up by the AI; pushing, merging into the
-main branch and releasing wait for your word. The mission is done when you have looked at the
-report.
+way: one branch per mission, committed, merged (into the main branch too, locally) and cleaned up by
+the AI once its checks and an independent review pass; only pushing and releasing wait for your
+word. The mission is done when you have looked at the report; that does not hold up the merge, and
+if you are not happy it keeps going with new commits.
 
 Running several missions at once? One main session can act as **coordinator**: you align with each
 mission session yourself; the coordinator then watches them to the end, nudges any that stall, and
@@ -131,10 +132,13 @@ decided for you and listed in the report.
 
 ### dispatch: executors whose "done" is checked
 
-`dispatch` is how both of the others hand out work. The dispatching session writes a brief (the goal
+`dispatch` is how both of the others hand out work, and it does not need you there: the session that
+aligned with you, or one of its leaders, works from the aligned documents and asks that main session,
+not you, when something is unclear. It writes a brief (the goal
 quoted from the mission doc, numbered scope, red lines, coding principles), launches an executor in
-the background, and accepts nothing it has not re-run. On first use it detects the executor CLIs on
-your machine and asks you once which to use for what.
+the background, and accepts nothing it has not re-run. The one time it asks you is on first use: it
+detects the executor CLIs on your machine and asks which to use for what, including a cheap and a
+mid-tier model for real-AI trial runs.
 
 | Executor | Launcher | Typical work | Notes |
 |---|---|---|---|
@@ -189,8 +193,8 @@ Add `--dry-run` to print the command without calling any AI.
 
 | You say | What happens |
 |---|---|
-| *"Add CSV export to the reports page. See it through, I'll look at the result."* | A crew mission: a few questions one at a time, a mission doc, then a report |
-| *"Use the war room: shared lists in our to-do app, changes show up on the other phone within seconds, nothing typed offline is lost."* | A war room: alignment, a plan you approve, leaders per block |
+| *"Add CSV export to the reports page. See it through, I'll look at the result."* | A crew mission: a few questions, a mission doc, then a report |
+| *"Use the war room: shared lists in our to-do app, changes show up on the other phone within seconds, nothing typed offline is lost."* | A war room: alignment, a core document you agree on, leaders per block |
 | *"Dispatch this to Codex: rename `getUser` to `fetchUser` across the repo and run the tests."* | One brief, one executor run, re-checked before you hear "done" |
 
 [`examples/`](examples/README.md) has the smoke brief and the documents of a small fictional war
@@ -213,8 +217,8 @@ No. The skills talk about a main session and separate sessions; anything that ca
 sessions works, for example a Claude Code main session with sub-agents or other sessions.
 
 **Will the agent keep asking me things?**
-While aligning, yes: it asks what it needs, one question at a time, with a suggested answer. Once
-the work is aligned and running, it comes back only in the five cases above.
+While aligning, yes: it asks whatever it needs, with suggested answers, and waits for your answer
+before going on. Once the work is aligned and running, it comes back only in the five cases above.
 
 **Which models does it use?**
 Whatever you set on first use. The rule of thumb: long, rigid work to a cheaper, steady model; hard
@@ -222,12 +226,13 @@ or creative work to the strongest you have. No model names are pinned in the ski
 
 **When is a job "done"?**
 A small job, when the agent finishes it. A crew mission or war room that ends in a report, when you
-have looked at the report. If you are not happy, say so in a sentence and it goes back to work.
+have looked at the report. The work is already merged by then; if you are not happy, say so in a
+sentence and it keeps going with new commits.
 
 **What happens to my git history?**
-One branch per job, committed and merged by the AI, with temporary branches, worktrees and copies
-removed before you are handed the result. Pushing, merging into the main branch and releasing happen
-only when you say so.
+One branch per job, committed and merged by the AI, into the main branch too, locally and without a
+pull request. Temporary branches, worktrees and copies are removed before you are handed the result.
+Only pushing to a remote and releasing happen when you say so.
 
 **Does a change to an AI's behaviour get tested for real?**
 Yes. After the automated tests, it gets one real run with a cheap model (a mid-tier one when the

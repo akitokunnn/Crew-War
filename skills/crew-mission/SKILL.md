@@ -1,6 +1,6 @@
 ---
 name: crew-mission
-description: Run one medium piece of work in a session of its own, from alignment to a report the user has looked at. A mission doc is opened during alignment and kept current (vision, main line, what is decided, what is not wanted); the user is asked one question at a time, each with a suggestion; a progress file records each stage; executors are chosen by the kind of work; the report leads with the conclusion, what the AI decided for the user and where the code is; copies, branches and worktrees are cleaned up. Also covers one coordinator session keeping several missions moving. Use for work bigger than a quick fix but without the several parallel blocks of a war room (a feature, a stubborn bug, reworking one module); when the user says "crew mission", "open a mission", "take this and see it through" (in Chinese: 开个任务、开任务书、专题、Crew-mission). Not for small jobs, or for work the user has already aligned step by step in the conversation: just do those, after saying in a line that you are.
+description: Run one medium piece of work in a session of its own, from alignment to a report the user has looked at. A mission doc is opened during alignment and kept current (vision, main line, what is decided, what is not wanted); the user is asked whatever is needed, with suggestions, until both describe the goal the same way; a progress file records each stage; executors are chosen by the kind of work; the report leads with the conclusion, what the AI decided for the user and where the code is; copies, branches and worktrees are cleaned up. Also covers one coordinator session keeping several missions moving. Use for work bigger than a quick fix but without the several parallel blocks of a war room (a feature, a stubborn bug, reworking one module); when the user says "crew mission", "open a mission", "take this and see it through" (in Chinese: 开个任务、开任务书、专题、Crew-mission). Not for small jobs, or for work the user has already aligned step by step in the conversation: just do those, after saying in a line that you are.
 ---
 
 # Crew mission: one session, one job, seen through
@@ -32,10 +32,13 @@ any work is done; the user's call wins. Do not turn every request into a mission
   the one goal it must not drift from); what good enough means; how the user will see the result;
   what is decided; what is not wanted; open questions. Skeleton:
   [references/mission-files.md](references/mission-files.md).
-- **Ask whatever you need while aligning**: one question at a time, each with your suggested answer.
-  When the user is still laying out the background, listen first. When their words can be read two
-  ways, ask instead of filling in. A list of open points is settled point by point; a reply to one
-  is not agreement to all.
+- **Ask whatever you need while aligning**, as many questions as it takes, each with your suggested
+  answer; the aim is to get fully aligned bit by bit, not to follow a question format. When the user
+  is still laying out the background, listen first. When their words can be read two ways, ask
+  instead of filling in. A list of open points is settled point by point; a reply to one is not
+  agreement to all. When you explain how things work today, describe it as a business flow with an
+  example ("at step 3 the order is saved before payment is confirmed"), with code names only as
+  pointers; users who see the flow often propose the structural fix themselves.
 - Alignment is done when you both describe the goal the same way. Show the short version of the
   mission doc and start when the user agrees. A question with no answer yet means waiting: end
   your turn after asking. Building "in the meantime" spends the work on a guess and turns the
@@ -70,10 +73,13 @@ any work is done; the user's call wins. Do not turn every request into a mission
 
 - One mission, one branch, owned by this mission only. Whether to work in a separate worktree is
   your call; a worktree you open is one you remove.
-- You commit, merge and clean up: commit on the mission branch as stages finish; when the work
-  passes your checks, merge it into the branch the user works from and delete the mission branch; if it is unclear which branch that is, ask once
-  and note it in the project.
-- Pushing, merging into the main branch and releasing wait until the user says so.
+- You commit, merge and clean up: commit on the mission branch as stages finish. When your own
+  checks and the independent review (if the change needed one) have passed, merge it locally into the branch the user works
+  from (if that is the main branch, merge there too; no pull request needed) and delete the mission
+  branch. If it is unclear which branch that is, ask once and note it in the project.
+- Problems found later are fixed with new commits on top, not by rewriting what was merged.
+- Only pushing to a remote, and releasing or anything else that faces the outside world, waits until
+  the user says so.
 
 ## 4. Deliver
 
@@ -88,8 +94,9 @@ any work is done; the user's call wins. Do not turn every request into a mission
   automatically stays off it. Where possible, hand over a build the user can try right away, so the
   checks happen while they use the new feature. When they test is up to them.
 - **Who closes it**: a small job the AI closes itself. A mission that ended in a report is done only
-  when the user has looked at it; until then it is waiting on the user. If they are not happy they
-  say so in a sentence, and you rework it.
+  when the user has looked at it; until then it is waiting on the user. Looking at the report does
+  not hold up the merge: the work is already merged when the report goes out. If the user is not
+  happy they say so in a sentence, and you keep working on it as new commits.
 - **Clean up before handing over**: temporary copies, branches, worktrees, temporary files, the
   caches and generated files your own runs left behind, processes you started. Delete leftovers
   rather than adding ignore rules to the user's project: the user should open the folder and see

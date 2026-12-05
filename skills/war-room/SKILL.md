@@ -38,7 +38,8 @@ mission; if the user still wants a war room, run one.
 | Visual owner | an agent with a designer's eye, named at the start whenever there is UI work | Sets colour, hierarchy and readability; checks the screenshots of every screen before it is delivered: can you tell things apart and read them at a glance? | Changing business logic |
 
 Choose models by difficulty: rigid long work to a cheaper, steady model; hard or creative work to the
-strongest. Follow what the user says about tiers and speed; ask when unsure.
+strongest. Start from the models in the dispatch settings file, and follow what the user said about
+tiers and speed.
 
 ## 2. Three documents every working agent starts with
 
@@ -66,8 +67,8 @@ See [references/documents.md](references/documents.md) for skeletons.
 ## 3. Alignment at the start
 
 Align as a crew mission does (crew-mission, section 1): the core document is open from the first
-message and updated as you talk; ask whatever you need, one question at a time, each with your
-suggested answer, until you both describe the goal the same way. Show a short version of the core
+message and updated as you talk; ask whatever you need, each question with your suggested answer,
+until you both describe the goal the same way. Show a short version of the core
 document; start only after the user agrees. Big UI changes get a prototype or sketch first.
 
 The user sets direction; details are settled between you and the other agents and written into
@@ -152,8 +153,10 @@ unsure, do one thing fewer and do the rest well.
   panels that disturb the main window.
 - **Benchmark**: if the project has one, run it when the user said to and compare with the last version.
 - **Git, report, hand-test list, clean-up and who closes the work**: as in a crew mission
-  (crew-mission, sections 3 and 4). A war room has one branch per block; blocks merge into one
-  integration branch, and every block branch, worktree and temporary copy is gone before the report.
+  (crew-mission, sections 3 and 4). A war room has one branch per block; the lead merges the blocks
+  into one integration branch and, once the final review passes, merges that into the branch the
+  user works from, the main branch included, locally and without asking. Every block branch,
+  worktree and temporary copy is gone before the report. Only pushing and releasing wait for the user.
 - **On top of that, for a war room's report**:
   - prepare it from the start: decide at the beginning how the user will see the result, have the
     narrator collect evidence along the way, have whoever knows the work best write it;

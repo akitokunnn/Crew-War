@@ -36,8 +36,8 @@ bigger and the result no better:
    later attempt so nobody walks the same dead end twice.
 4. If the same failure shows up across fresh sessions, the task split or the approach is wrong. Step
    back and re-plan it yourself.
-5. Ask the user only when the way forward needs a decision that belongs to them (see the war-room
-   skill's list of when to involve the user).
+5. When the way forward needs a decision beyond the brief, ask the main session. It takes the
+   question to the user only in the cases the war-room skill lists (section 5).
 
 ## Writing a correction
 

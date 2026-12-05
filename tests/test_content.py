@@ -75,6 +75,24 @@ class TestSkills(unittest.TestCase):
         self.assertIn("andrej-karpathy-skills", ref.read_text(encoding="utf-8"))
         self.assertIn("working-principles.md", (SKILLS / "dispatch" / "SKILL.md").read_text(encoding="utf-8"))
 
+    def test_alignment_does_not_prescribe_one_question_at_a_time(self):
+        files = list(SKILLS.rglob("*.md")) + [ROOT / "README.md", ROOT / "README.zh-CN.md"]
+        for path in files:
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn("one question at a time", text)
+                self.assertNotIn("一次问一个", text)
+
+    def test_only_pushing_and_releasing_wait_for_the_user(self):
+        text = (SKILLS / "crew-mission" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("if that is the main branch, merge there too", text)
+        self.assertNotIn("merging into the main branch", text)
+
+    def test_dispatch_settings_name_models_for_real_ai_runs(self):
+        text = (SKILLS / "dispatch" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("**Real-AI runs**", text)
+        self.assertIn("Real-AI runs item in the settings file", text)
+
     def test_every_executor_has_a_reference_and_a_launcher(self):
         for name, ref in (("codex", "codex"), ("gemini", "gemini"), ("claude", "claude-code")):
             with self.subTest(executor=name):
