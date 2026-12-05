@@ -37,7 +37,8 @@ every request into a mission.
   ways, ask instead of filling in. A list of open points is settled point by point; a reply to one
   is not agreement to all.
 - Alignment is done when you both describe the goal the same way. Show the short version of the
-  mission doc and start when the user agrees.
+  mission doc and start when the user agrees. A question with no answer yet means waiting, not
+  going ahead on your own suggestion.
 - The user sets direction. Details you can settle yourself go into the mission doc under "decided by
   the AI", to be shown in the report.
 
@@ -53,8 +54,9 @@ every request into a mission.
 - **Dispatch by the kind of work** (dispatch skill, section 2). Every brief quotes the vision from
   the mission doc instead of retelling it. Acceptance is your own re-run, not the executor's word
   (dispatch, section 9).
-- For anything beyond a small change, have an agent that did not write the work review it once for
-  real problems before you deliver.
+- For anything beyond a small change, have a separate agent that did not write the work review it
+  once for real problems before you deliver. Your own re-read of the diff does not count as this
+  review.
 - A change to how an AI behaves gets a real run in an isolated environment (dispatch, section 10).
 - No watchdog: the mission session sees its own work through. When several missions run at once, a
   coordinator watches them (section 5).
@@ -63,8 +65,8 @@ every request into a mission.
 
 - One mission, one branch, owned by this mission only. Whether to work in a separate worktree is
   your call; a worktree you open is one you remove.
-- You commit, merge and clean up. When the work passes your checks, merge it into the branch the
-  user works from and delete the mission branch; if it is unclear which branch that is, ask once
+- You commit, merge and clean up: commit on the mission branch as stages finish; when the work
+  passes your checks, merge it into the branch the user works from and delete the mission branch; if it is unclear which branch that is, ask once
   and note it in the project.
 - Pushing, merging into the main branch and releasing wait until the user says so.
 
