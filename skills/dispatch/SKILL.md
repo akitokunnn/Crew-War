@@ -17,7 +17,7 @@ Brief and delivery templates are in [references/templates.md](references/templat
 
 ## 0. First use on this computer
 
-Your settings for this skill live in `~/.agent-war-room/dispatch.md`. Read it before every dispatch.
+Your settings for this skill live in `~/.crew-war/dispatch.md`. Read it before every dispatch.
 If it does not exist, set it up before the first launch:
 
 1. Run `python <skill-dir>/scripts/detect.py` and show the user, in a few lines, which executor CLIs
@@ -33,7 +33,7 @@ If it does not exist, set it up before the first launch:
      tiers may ever be used.
    - **Red lines**: what executors must never touch on this computer: real data folders, running
      instances, accounts, programs to close before a build.
-3. Write the answers to `~/.agent-war-room/dispatch.md` as short Markdown sections (Executors,
+3. Write the answers to `~/.crew-war/dispatch.md` as short Markdown sections (Executors,
    Models, Red lines, Defaults), then tell the user where the file is and that they can edit it or
    ask you to change it.
 
