@@ -293,9 +293,17 @@ class TestCommandShapes(unittest.TestCase):
             with self.subTest(module=module.__name__):
                 self.assertIn(full_flag, self.dry(module))
 
+    def codex_home(self, config):
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        if config is not None:
+            (Path(home.name) / "config.toml").write_text(config, encoding="utf-8")
+        return mock.patch.dict(os.environ, {"CODEX_HOME": home.name})
+
     def test_codex_disables_computer_use_unless_allowed(self):
-        default = self.dry(run_codex)
-        allowed = self.dry(run_codex, "--allow-computer-use")
+        with self.codex_home("[mcp_servers.node_repl]\ncommand = 'node_repl.exe'\n"):
+            default = self.dry(run_codex)
+            allowed = self.dry(run_codex, "--allow-computer-use")
         plugins = ("computer-use@openai-bundled", "unified-computer-use@openai-bundled",
                    "browser@openai-bundled", "chrome@openai-bundled")
         settings = [f"plugins.{plugin}.enabled=false" for plugin in plugins]
@@ -305,6 +313,27 @@ class TestCommandShapes(unittest.TestCase):
                 self.assertIn(f"-c {setting}", default)
                 self.assertNotIn(setting, allowed)
         self.assertIn("--skip-git-repo-check", default)
+
+    def test_codex_leaves_an_undefined_node_repl_alone(self):
+        # Overriding an MCP server the config does not define makes Codex refuse to start.
+        for config in (None, "model = 'x'\n"):
+            with self.subTest(config=config), self.codex_home(config):
+                self.assertNotIn("node_repl", self.dry(run_codex))
+
+    def test_codex_titles_only_a_new_saved_session(self):
+        self.assertIn("the saved session is titled: b", self.dry(run_codex, "--keep-session"))
+        self.assertNotIn("titled", self.dry(run_codex))
+        self.assertNotIn("titled", self.dry(run_codex, "--keep-session", "--resume", "abc"))
+
+    def test_codex_session_title(self):
+        self.assertEqual(run_codex.session_title("intro\n# Parser: split the tokenizer\n## Steps\n", "f"),
+                         "Parser: split the tokenizer")
+        self.assertEqual(run_codex.session_title("War: 20261207-0930-checkout-retry 结账重试\n\n# 重试逻辑\n", "f"),
+                         "结账重试 · 重试逻辑")
+        self.assertEqual(run_codex.session_title("no heading here", "list-files_brief"), "list-files_brief")
+        long = run_codex.session_title("# " + "x" * 80, "f")
+        self.assertEqual(len(long), run_codex.TITLE_LIMIT)
+        self.assertTrue(long.endswith("…"))
 
     def test_gemini_modes_and_session(self):
         self.assertIn("--approval-mode plan", self.dry(run_gemini, "--mode", "read"))
@@ -342,6 +371,43 @@ class TestEnvironment(unittest.TestCase):
                "CODEX_HOME": "/h"}
         out = _runner.scrub_env(env, _runner.PARENT_SESSION_PREFIXES, _runner.PARENT_SESSION_NAMES, [])
         self.assertEqual(out, {"ANTHROPIC_API_KEY": "x", "CODEX_HOME": "/h"})
+
+
+class TestCodexSessionName(LauncherCase):
+    # Run as `python app-server`: answers like Codex's app server and records the naming request.
+    FAKE_APP_SERVER = textwrap.dedent(
+        """
+        import json, os, sys
+        for line in sys.stdin.buffer:
+            req = json.loads(line)
+            if req.get("method") == "thread/name/set":
+                with open("named.json", "w", encoding="utf-8") as f:
+                    json.dump(req["params"], f, ensure_ascii=False)
+                reply = {"error": {"message": "no rollout"}} if os.environ.get("FAKE_FAIL") else {"result": {}}
+            elif "id" in req:
+                reply = {"result": {}}
+            else:
+                continue
+            print(json.dumps({"id": req["id"], **reply}), flush=True)
+        """
+    )
+
+    def test_name_thread_talks_to_the_app_server(self):
+        (self.work / "app-server").write_text(self.FAKE_APP_SERVER, encoding="utf-8")
+        env = dict(os.environ)
+        self.assertIsNone(run_codex.name_thread(sys.executable, env, self.work, "t-1", "结账重试 · 重试逻辑"))
+        named = json.loads((self.work / "named.json").read_text(encoding="utf-8"))
+        self.assertEqual(named, {"threadId": "t-1", "name": "结账重试 · 重试逻辑"})
+        env["FAKE_FAIL"] = "1"
+        self.assertEqual(run_codex.name_thread(sys.executable, env, self.work, "t-1", "x"), "no rollout")
+
+    def test_kept_session_is_named_after_the_run(self):
+        self.brief.write_text("# 列出文件\n\n列出这个目录有哪些文件\n", encoding="utf-8")
+        with mock.patch.object(run_codex, "name_thread", return_value="boom") as name:
+            code, out = self.run_launcher(run_codex, "codex", ["--keep-session"])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(name.call_args.args[3:], ("thread-1", "列出文件"))
+        self.assertIn("WARN: could not name the session: boom", out)
 
 
 class TestParsers(unittest.TestCase):

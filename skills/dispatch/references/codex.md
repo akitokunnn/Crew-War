@@ -35,7 +35,7 @@ It runs `codex exec --json -o <brief>_last.md ... -` with the brief on stdin. `-
 | `--effort` | `model_reasoning_effort` |
 | `--search` | live web search; ask for a source link and date with every finding |
 | `--fast` | the priority service tier. Without it the launcher pins the normal tier, so a config default cannot make every background run the expensive one |
-| `--allow-computer-use` | use existing plugin and MCP settings. By default the launcher disables the computer-use and browser plugins and the `node_repl` MCP server |
+| `--allow-computer-use` | use existing plugin and MCP settings. By default the launcher disables the computer-use and browser plugins, and the `node_repl` MCP server when the config defines it |
 
 After detecting a fresh, nonempty final reply, the launcher waits up to `--exit-grace SECONDS`
 (default `60`) for Codex to exit. If it is still running, the launcher stops this run's process tree,
@@ -59,6 +59,11 @@ pile up in Codex desktop apps. Pass `--keep-session` when you may want to correc
 the launcher then prints `session=<id>` (the Codex thread id), and `--resume <id>` continues that
 thread with a new brief, which is how small corrections should go (see `../SKILL.md` section 9). Directories and
 sandbox are inherited from the original run when resuming.
+
+`codex exec` leaves a saved session untitled, so after a `--keep-session` run the launcher titles it
+through Codex's app server (`thread/name/set`): the brief's first heading, after the war's name when
+the brief starts with a war line, cut to 50 characters. A resumed session keeps its first title. If
+naming fails the run still counts; the launcher prints a `WARN:` line.
 
 ## Keeping trial runs out of the real environment
 

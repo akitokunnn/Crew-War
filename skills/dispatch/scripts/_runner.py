@@ -52,6 +52,8 @@ class Plan:
     parse: Optional[Callable[[str], "Parsed"]] = None
     notes: List[str] = field(default_factory=list)
     reply_written_by_cli: bool = False
+    # Gives the saved session a title once the run is over; returns what went wrong, or None.
+    name_session: Optional[Callable[[str], Optional[str]]] = None
 
 
 @dataclass
@@ -294,6 +296,10 @@ def main(executor: str, description: str, make_plan, add_args=None,
             if parsed.reply is not None:
                 last.write_text(parsed.reply, encoding="utf-8")
             session = parsed.session
+    if session and plan.name_session is not None:
+        problem = plan.name_session(session)
+        if problem:
+            print(f"WARN: could not name the session: {problem}")
     minutes = (time.monotonic() - started) / 60
     print(f"{executor} exit={code} minutes={minutes:.1f} mode={args.mode} workdir={plan.cwd}")
     if session:
