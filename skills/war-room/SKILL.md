@@ -101,10 +101,17 @@ unsure, do one thing fewer and do the rest well.
 
 ## 5. Building
 
+- **Mark the war first**, so anyone (and any tool) can tell which agents belong to it. Before starting
+  anyone, write `<tasks>/<batch>/war.md` with one line, `War: <id> <name>`: the id is the start time
+  and a short slug, `<YYYYMMDD>-<HHMM>-<slug>` (lowercase letters, digits and hyphens), and the
+  name is the war's name in the user's words, for example `War: 20260314-0930-checkout-retry Checkout retry`. Say that line once in your reply to the user. Every brief for this war, for a leader, an
+  executor, the reviewer, the narrator, the test line or the visual owner, starts with that line,
+  copied unchanged; leaders copy it into the briefs they write. Crew missions and quick jobs carry
+  no such line.
 - **Start what the size needs, together**: for a full war room that is usually the leaders, the
   reviewer setup, the narrator, the watchdog, the test line, and three shared files (the board, the
   progress log, the user's words). Smaller runs leave out what they do not need.
-- Each leader's brief is complete: paths to the three documents, this block's usage paths and share
+- Each leader's brief is complete: the war line, paths to the three documents, this block's usage paths and share
   of the work, where to change things, whom it depends on, whom it reports to. Every block runs
   explore -> build -> reviewer; nothing is done before the reviewer passes it.
 - **Cross-block matters go on the board**: append only, numbered, each entry says for whom and what.

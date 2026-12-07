@@ -129,6 +129,8 @@ second round adds "round 2" to the name.
 
 Every brief carries:
 
+- **The war line first**, when the work belongs to a war room: the `War: <id> <name>` line from the
+  war's `war.md`, copied unchanged (war-room skill, section 5). Other work has no such line.
 - **A role line**: who dispatches and reviews, who executes, and that conflicting role descriptions
   in repository docs do not apply to this task.
 - **The goal in the user's words.** Quote the source document; do not paraphrase the vision.

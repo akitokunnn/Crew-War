@@ -96,6 +96,16 @@ class TestSkills(unittest.TestCase):
                 self.assertNotIn("does not hold up the merge", text)
                 self.assertNotIn("Only pushing", text)
 
+    def test_war_briefs_start_with_the_war_line(self):
+        war_room = (SKILLS / "war-room" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`War: <id> <name>`", war_room)
+        self.assertIn("`<YYYYMMDD>-<HHMM>-<slug>`", war_room)
+        self.assertIn("war.md", (SKILLS / "war-room" / "references" / "documents.md").read_text(encoding="utf-8"))
+        for path in (SKILLS / "dispatch" / "SKILL.md", SKILLS / "dispatch" / "references" / "templates.md"):
+            with self.subTest(file=path.name):
+                self.assertIn("`War: <id> <name>`", path.read_text(encoding="utf-8"))
+        self.assertNotIn("War:", (SKILLS / "crew-mission" / "SKILL.md").read_text(encoding="utf-8"))
+
     def test_dispatch_settings_name_models_for_real_ai_runs(self):
         text = (SKILLS / "dispatch" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("**Real-AI runs**", text)

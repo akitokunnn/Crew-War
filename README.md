@@ -256,7 +256,7 @@ skills/
     references/mission-files.md   mission doc and progress file skeletons
   war-room/
     SKILL.md                      roles, plan, build, gates, watchdog, wrap-up
-    references/documents.md       compass, board, user's words, plan, leader brief
+    references/documents.md       war marker, compass, board, user's words, plan, leader brief
     references/build-rules.md     starting point for a batch's build rules
     scripts/watchdog.sh           wakes the lead when nothing moves
   dispatch/

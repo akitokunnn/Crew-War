@@ -21,6 +21,14 @@ The same shape as a crew mission's mission doc: see the crew-mission skill's
 [references/mission-files.md](../../crew-mission/references/mission-files.md). Open it during
 alignment and keep it current.
 
+## War marker (`<tasks>/<batch>/war.md`, written once by the lead)
+
+```markdown
+War: <YYYYMMDD>-<HHMM>-<slug> <name>
+```
+
+One line, never edited. Every brief for this war starts with it, copied unchanged.
+
 ## The user's words (`<tasks>/<batch>/users-words.md`)
 
 ```markdown
@@ -65,6 +73,7 @@ Critique once, then rewrite in place.
 
 ## Leader brief
 
+- First line: the war line from `war.md`, unchanged (the leader copies it into every brief it writes)
 - Paths to the compass, the core document and the relevant module documents
 - This block's usage paths and share of the work
 - Where to change things; which files are not yours

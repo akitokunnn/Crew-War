@@ -224,7 +224,7 @@ skills/
     references/mission-files.md   任务文档和进度文档的骨架
   war-room/
     SKILL.md                      角色、规划、施工、把关、看门狗、收工
-    references/documents.md       主轴、板、原话记录、规划书、Leader 任务书
+    references/documents.md       war 标记、主轴、板、原话记录、规划书、Leader 任务书
     references/build-rules.md     一批施工通用要求的起点
     scripts/watchdog.sh           没人动时叫醒领头
   dispatch/

@@ -3,6 +3,9 @@
 Fill in the `<...>` parts. `<tasks>` is the project's git-ignored task folder. Adapt freely: these
 are starting points, not forms to be completed field by field.
 
+When the work belongs to a war room, the brief's very first line is the war line from the war's
+`war.md` (`War: <id> <name>`), copied unchanged; otherwise there is no such line.
+
 Every brief opens with a role line and, optionally, the narration line:
 
 ```
